@@ -62,6 +62,13 @@
     transition: color 0.15s, border-color 0.15s;
   }
   .opt:hover { color: var(--accent); border-color: var(--accent); }
+  .opts:has(> .audiobook-opt) { container: bob-options / inline-size; width: 100%; max-width: 240px; align-self: center; }
+  @container bob-options (max-width: 179px) {
+    .opt { padding-inline: 3px; gap: 2px; white-space: nowrap; }
+  }
+  @container bob-options (max-width: 145px) {
+    .opt { padding-inline: 1px; gap: 1px; font-size: 10.5px; }
+  }
   .site-links {
     display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap;
     gap: 14px; min-width: 0; font-size: 12.5px; color: var(--muted);
@@ -119,7 +126,9 @@ const BOOKS = [
   { title: 'Bob Johnson Rides Again',
     cover: 'Bob-Johnson-Rides-Again/Bob-cover-epub.jpeg',
     read:  'Bob-Johnson-Rides-Again/',
-    play:  'Bob-Johnson-Rides-Again/autoplay.html'
+    play:  'Bob-Johnson-Rides-Again/autoplay.html',
+    whosWho: 'Bob-Johnson-Rides-Again/Bob-Whos-Who.html',
+    audiobook: 'https://www.slipthetrap.com/audio-bob/'
   },  
   { title: 'Smuffin P.I.',
     cover: 'smuffin/images/smuffin-pi.png',
@@ -224,6 +233,6 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 
-<script src="epub-reader/bookseller-links.js" defer></script>
+<script src="epub-reader/bookseller-links.js?v=bob-audio" defer></script>
 </body>
 </html>

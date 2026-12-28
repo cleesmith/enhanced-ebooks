@@ -85,7 +85,7 @@
     const cards = document.querySelectorAll('#grid .book');
     BOOKS.forEach((book, index) => {
       const card = cards[index];
-      if (!card || card.querySelector('.epub-opt, .downloads-opt')) return;
+      if (!card || card.querySelector('.epub-opt, .downloads-opt, .whos-who-opt')) return;
       let directory;
       try {
         const readingURL = new URL(book.read || '.', document.baseURI);
@@ -112,6 +112,29 @@
         a.append(span);
         a.target = '_self';
         opts.append(a);
+      }
+      // An optional character guide replaces Downloads, leaving Read EPUB intact.
+      const guide = book.whosWho && localURL(book.whosWho);
+      if (guide) {
+        const link = document.createElement('a');
+        link.className = 'opt whos-who-opt';
+        link.href = guide.href;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.title = 'Who’s Who — ' + book.title + ' (opens in a new tab)';
+        link.innerHTML = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="6" cy="5" r="2.6"/><path d="M1 14a5 5 0 0 1 10 0M11 2.6a2.6 2.6 0 0 1 0 5M12.2 9.4A4.8 4.8 0 0 1 15 14"/></svg><span>Who’s Who</span>';
+        opts.append(link);
+        if (book.audiobook) {
+          const audio = document.createElement('a');
+          audio.className = 'opt audiobook-opt';
+          audio.href = book.audiobook;
+          audio.target = '_blank';
+          audio.rel = 'noopener noreferrer';
+          audio.title = 'Listen to ' + book.title + ' (opens in a new tab)';
+          audio.innerHTML = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg><span>Audio</span>';
+          opts.append(audio);
+        }
+        return;
       }
       // Support the earlier catalogue as well, until its next refresh.
       const candidates = Array.isArray(entry.downloads) ? entry.downloads : (file ? [{ file, kind:'epub' }] : []);
