@@ -104,16 +104,16 @@
         const a = document.createElement('a');
         a.className = 'opt epub-opt';
         a.href = reader.href;
-        a.title = 'Read EPUB — ' + book.title + ' (Booksellers EPUB)';
+        a.title = 'Read — ' + book.title;
         a.setAttribute('aria-label', a.title);
         a.innerHTML = icon;
         const span = document.createElement('span');
-        span.textContent = 'Read EPUB';
+        span.textContent = 'Read';
         a.append(span);
         a.target = '_self';
         opts.append(a);
       }
-      // An optional character guide replaces Downloads, leaving Read EPUB intact.
+      // An optional character guide replaces Downloads, leaving Read intact.
       const guide = book.whosWho && localURL(book.whosWho);
       if (guide) {
         const link = document.createElement('a');
@@ -121,9 +121,8 @@
         link.href = guide.href;
         link.target = '_blank';
         link.rel = 'noopener';
-        link.title = 'Who’s Who — ' + book.title + ' (opens in a new tab)';
-        link.innerHTML = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="6" cy="5" r="2.6"/><path d="M1 14a5 5 0 0 1 10 0M11 2.6a2.6 2.6 0 0 1 0 5M12.2 9.4A4.8 4.8 0 0 1 15 14"/></svg><span>Who’s Who</span>';
-        opts.append(link);
+        link.title = 'Cast — ' + book.title + ' (opens in a new tab)';
+        link.innerHTML = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="6" cy="5" r="2.6"/><path d="M1 14a5 5 0 0 1 10 0M11 2.6a2.6 2.6 0 0 1 0 5M12.2 9.4A4.8 4.8 0 0 1 15 14"/></svg><span>Cast</span>';
         if (book.audiobook) {
           const audio = document.createElement('a');
           audio.className = 'opt audiobook-opt';
@@ -134,6 +133,7 @@
           audio.innerHTML = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg><span>Audio</span>';
           opts.append(audio);
         }
+        opts.append(link);
         return;
       }
       // Support the earlier catalogue as well, until its next refresh.

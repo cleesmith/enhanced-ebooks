@@ -16,14 +16,13 @@ h1{font:italic bold clamp(20px,2.1vw,32px)/1 Georgia,serif;margin:0}
 .amazon{position:relative;display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;color:#ffda90;border-radius:4px}
 .amazon::after{content:"";position:absolute;inset:-9px}
 .amazon:hover{color:#fff}
-.audiobook{display:inline-flex;align-items:center;justify-content:center;gap:7px;font:14px system-ui,sans-serif;text-decoration:none;white-space:nowrap}
 header a:focus-visible{outline:2px solid #ffdc86;outline-offset:3px}
 @media(max-width:1210px){#hint{display:none}}
 @media(max-width:975px){header,.book-info{justify-content:center}.book-info{row-gap:4px}}
 @media(max-width:755px){header{justify-content:center}h1{text-align:center;line-height:1.2}}
 .tools{font-size:14px;justify-content:flex-end}
-select,#show,.audiobook{background:#2c2822;border:1px solid #6f6150;color:inherit;border-radius:7px;font:inherit;min-height:40px;padding:7px 12px;cursor:pointer}
-#show[aria-pressed=true],#show:hover,.audiobook:hover{background:#ffd282;color:#221909}
+select,#show{background:#2c2822;border:1px solid #6f6150;color:inherit;border-radius:7px;font:inherit;min-height:40px;padding:7px 12px;cursor:pointer}
+#show[aria-pressed=true],#show:hover{background:#ffd282;color:#221909}
 select{max-width:245px}
 #hint{color:#e3c99e}
 #picture{position:relative;isolation:isolate}
@@ -36,7 +35,7 @@ img{display:block;width:100%;height:auto}
 select:focus-visible,#show:focus-visible{outline:2px solid #ffdc86;outline-offset:2px}
 #label{position:fixed;z-index:10;pointer-events:none;color:#251607;background:#ffe1a1;border:1px solid #301d0b;box-shadow:0 3px 12px #130c067d;padding:7px 13px;border-radius:6px;font:700 clamp(16px,1.25vw,22px)/1.15 Georgia,serif;max-width:min(92vw,390px);text-align:center;overflow-wrap:anywhere}
 @media(max-width:930px){main{width:100%}header{padding:9px;gap:9px}#hint{display:none}select{max-width:210px}}
-@media(max-width:590px){header{justify-content:center}h1{font-size:clamp(17px,5.3vw,23px)}.byline{font-size:clamp(14px,3.7vw,15px)}.audiobook{padding:6px 10px}.book-links{gap:16px}.tools{width:100%;justify-content:center;gap:8px}select{max-width:min(58vw,260px)}#show,select{padding:6px 8px}}
+@media(max-width:590px){header{justify-content:center}h1{font-size:clamp(17px,5.3vw,23px)}.byline{font-size:clamp(14px,3.7vw,15px)}.book-links{gap:16px}.tools{width:100%;justify-content:center;gap:8px}select{max-width:min(58vw,260px)}#show,select{padding:6px 8px}}
 </style>
 <main>
 <header>
@@ -44,7 +43,6 @@ select:focus-visible,#show:focus-visible{outline:2px solid #ffdc86;outline-offse
     <h1>Bob Johnson Rides Again!</h1>
     <div class="book-links">
       <span class="byline">by Scott Bradfield <a class="amazon" href="https://a.co/d/08JjCslt" target="_blank" rel="noopener noreferrer" aria-label="Bob Johnson Rides Again! on Amazon (opens in a new tab)" title="View the book on Amazon"><svg aria-hidden="true" width="1.05em" height="1.05em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5.5 4H16v10.5"/></svg></a></span>
-      <a class="audiobook" href="https://www.slipthetrap.com/audio-bob/" target="_blank" rel="noopener noreferrer" title="Listen to the audiobook in a new tab"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg>Audiobook</a>
     </div>
   </div>
   <div class="tools">

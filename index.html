@@ -62,12 +62,14 @@
     transition: color 0.15s, border-color 0.15s;
   }
   .opt:hover { color: var(--accent); border-color: var(--accent); }
-  .opts:has(> .audiobook-opt) { container: bob-options / inline-size; width: 100%; max-width: 240px; align-self: center; }
-  @container bob-options (max-width: 179px) {
-    .opt { padding-inline: 3px; gap: 2px; white-space: nowrap; }
+  .opts:has(> .audiobook-opt) {
+    container: bob-options / inline-size; flex-wrap: nowrap; gap: 4px;
   }
-  @container bob-options (max-width: 145px) {
-    .opt { padding-inline: 1px; gap: 1px; font-size: 10.5px; }
+  .opts:has(> .audiobook-opt) > .opt {
+    flex: 1 1 0; justify-content: center; gap: 3px; padding-inline: 0; white-space: nowrap;
+  }
+  @container bob-options (max-width: 169px) {
+    .opt svg { display: none; }
   }
   .site-links {
     display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap;
@@ -126,7 +128,6 @@ const BOOKS = [
   { title: 'Bob Johnson Rides Again',
     cover: 'Bob-Johnson-Rides-Again/Bob-cover-epub.jpeg',
     read:  'Bob-Johnson-Rides-Again/',
-    play:  'Bob-Johnson-Rides-Again/autoplay.html',
     whosWho: 'Bob-Johnson-Rides-Again/Bob-Whos-Who.html',
     audiobook: 'https://www.slipthetrap.com/audio-bob/'
   },  
@@ -233,6 +234,6 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 
-<script src="epub-reader/bookseller-links.js?v=bob-audio" defer></script>
+<script src="epub-reader/bookseller-links.js?v=bob-cast" defer></script>
 </body>
 </html>
