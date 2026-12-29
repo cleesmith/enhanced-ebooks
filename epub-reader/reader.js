@@ -125,9 +125,15 @@ async function openBook() {
   if (!response.ok) throw new Error(response.status === 404 ? 'This EPUB is not available yet.' : 'The EPUB could not be downloaded. Please try again.');
   const blob = await response.blob();
   const filename = decoded.split('/').pop();
-  $('download').href = url.href;
-  $('download').download = filename;
-  $('download').hidden = false;
+  const bobPath = new URL('Bob-Johnson-Rides-Again/BobJohnsonRidesAgain-booksellers.epub', siteRoot).pathname;
+  const download = $('download');
+  if (decoded === decodeURIComponent(bobPath)) {
+    download.remove();
+  } else {
+    download.href = url.href;
+    download.download = filename;
+    download.hidden = false;
+  }
   storageKey = 'ee-epub-position:' + url.pathname + ':' + blob.size;
   view = document.createElement('foliate-view');
   $('reading-area').append(view);
