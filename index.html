@@ -95,6 +95,17 @@
   @container bob-options (max-width: 169px) {
     .opt svg { display: none; }
   }
+  /* Audio alongside Read and Downloads */
+  .opts:has(> .audiobook-opt):has(> .downloads-opt) { flex-wrap: wrap; }
+  .opts:has(> .audiobook-opt):has(> .downloads-opt) > .opt {
+    flex: 1 1 auto; padding-inline: 2px; gap: 2px;
+  }
+  @container bob-options (max-width: 181px) {
+    .opts:has(> .downloads-opt) > .opt svg { display: none; }
+  }
+  @container bob-options (max-width: 153px) {
+    .opts:has(> .audiobook-opt) > .opt.downloads-opt { flex-basis: 100%; }
+  }
   .book-related {
     container-type: inline-size; display: flex; justify-content: space-between;
     align-items: center; gap: 4px;
@@ -170,6 +181,7 @@ const BOOKS = [
       { label: "12 Bobs", icon: "🎄", href: 'https://www.slipthetrap.com/the-twelve-bobs-of-christmas/' }
     ],
     cover: 'The-Twelve-Bobs-of-Christmas/The-Twelve-Bobs-of-Christmas-cover.jpg',
+    audiobook: 'The-Twelve-Bobs-of-Christmas/listen.html',
     read: 'The-Twelve-Bobs-of-Christmas/',
     epub: 'The-Twelve-Bobs-of-Christmas/The-Twelve-Bobs-of-Christmas-booksellers.epub' },
 
@@ -309,6 +321,6 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 
-<script src="epub-reader/bookseller-links.js?v=multi-voiced" defer></script>
+<script src="epub-reader/bookseller-links.js?v=12bobs-audio" defer></script>
 </body>
 </html>

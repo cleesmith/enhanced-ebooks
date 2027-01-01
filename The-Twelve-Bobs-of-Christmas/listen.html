@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#101f19">
+<meta name="description" content="Listen to The Twelve Bobs of Christmas by Scott Bradfield, with chapter illustrations.">
+<title>The Twelve Bobs of Christmas · Audio · Scott Bradfield</title>
+<link rel="icon" href="listener/thumbs/cover.jpg">
+<script>
+try{document.documentElement.dataset.theme=localStorage.getItem('ee-theme')||'dark'}catch{document.documentElement.dataset.theme='dark'}
+</script>
+<link rel="stylesheet" href="listener/book.css">
+<script defer src="listener/chapters.js"></script>
+<script defer src="listener/listen.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <a class="brand" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h4c2.3 0 4 .7 5 2 1-1.3 2.7-2 5-2h4v15h-4c-2.3 0-4 .6-5 2-1-1.4-2.7-2-5-2H3zM12 6v15"/></svg>Books</a>
+    <svg class="sprig" viewBox="0 0 112 32" aria-hidden="true">
+      <g id="branch" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M53 19Q35 19 9 8M44 18L31 5M36 16L23 4M26 14L14 4M40 18L22 22M31 16L13 18M19 12L4 13M46 19L31 27"/>
+      </g>
+      <use href="#branch" transform="translate(112 0) scale(-1 1)"/>
+      <g fill="var(--berry)" stroke="var(--paper)" stroke-width="1.2"><circle cx="51" cy="15" r="5"/><circle cx="61" cy="15" r="5"/><circle cx="56" cy="23" r="5"/></g>
+    </svg>
+    <button id="themeToggle" aria-label="Switch to light mode" title="Switch to light mode">☀️</button>
+  </header>
+  <section class="book" aria-labelledby="title">
+    <button class="cover" aria-label="Enlarge the book cover"><img src="listener/thumbs/cover.jpg" alt="The Twelve Bobs of Christmas book cover" width="260" height="393"></button>
+    <div><h1 id="title">The Twelve Bobs<br><em>of Christmas</em></h1><p>by Scott Bradfield</p></div>
+  </section>
+  <section id="listen" aria-label="Listen to the audiobook">
+    <button id="scene" aria-label="Enlarge illustration"><img id="art" alt="" fetchpriority="high"></button>
+    <div id="now" aria-live="polite" aria-atomic="true">
+      <div id="status"><svg viewBox="0 0 16 22" aria-hidden="true"><path d="M1 2Q1 1 2 1H14Q15 1 15 2V21L8 16L1 21Z"/></svg><span id="state">Illustrated audiobook</span></div>
+      <h2 id="heading">Title Page</h2>
+    </div>
+    <audio id="audio" preload="metadata"></audio>
+    <div class="scrub">
+      <input type="range" id="seek" value="0" min="0" max="100" step=".1" aria-label="Playback position">
+      <div class="ticks"><span id="elapsed"></span><span id="length"></span></div>
+    </div>
+    <div class="controls">
+      <button id="prev" aria-label="Previous chapter" title="Previous chapter"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 3h4v26H3zm24 0v26L8 16Z"/></svg></button>
+      <button id="back" class="jump" aria-label="Back 15 seconds" title="Back 15 seconds"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2L13 7l7 5V8a15 15 0 1 1-10 4" /></svg><span>15</span></button>
+      <button id="play"><svg viewBox="0 0 28 30" aria-hidden="true"><path class="triangle" d="M4 2L26 15 4 28Z"/><path class="pause" d="M4 3h7v24H4zM17 3h7v24h-7z"/></svg><span id="action">Play Title Page</span></button>
+      <button id="next15" class="jump" aria-label="Forward 15 seconds" title="Forward 15 seconds"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2L13 7l7 5V8a15 15 0 1 1-10 4" /></svg><span>15</span></button>
+      <button id="next" aria-label="Next chapter" title="Next chapter"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3 3h4v26H3zm24 0v26L8 16Z"/></svg></button>
+    </div>
+    <p id="notice" role="alert" hidden></p>
+    <noscript>Enable JavaScript to listen to the audiobook.</noscript>
+  </section>
+  <section class="chapters" aria-labelledby="chapTitle">
+    <div class="toolbar">
+      <h2 id="chapTitle">Chapters</h2>
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="find" type="search" placeholder="Number or title" aria-label="Find a chapter by number or title" autocomplete="off"></label>
+      <select id="speed" aria-label="Playback speed" title="Playback speed">
+        <option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option>
+      </select>
+    </div>
+    <div id="tracks" aria-label="Choose a chapter"></div>
+    <p id="empty" role="status" hidden>No matching chapters. Try another title or number.</p>
+    <div class="foot"><button id="locate" type="button">Show current chapter</button><label><input id="auto" type="checkbox" checked> Play next automatically</label></div>
+  </section>
+</main>
+<dialog id="zoom" aria-label="Enlarged illustration"><button id="close" aria-label="Close illustration">×</button><img alt=""></dialog>
+</body>
+</html>
+
