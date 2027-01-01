@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Twelve Bobs of Christmas &#8212; Autoplay</title>
+  <style>
+/* Writer — EPUB-matching base styles */
+
+html {
+  font-size: 100%;
+}
+
+body {
+  font-family: serif;
+  line-height: 1.6;
+  margin: 1em auto;
+  padding: 0 1.5rem;
+  padding-bottom: 70px;
+  text-align: left;
+  max-width: min(92%, 1400px);
+  background: #fffaf5;
+  color: #222;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Title page */
+.title-page {
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+.title-page p {
+  text-indent: 0;
+  text-align: center;
+}
+
+.book-title {
+  text-align: center;
+  font-size: 1.8em;
+  font-weight: bold;
+  margin: 0;
+  padding-top: 25%;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+
+.title-page .book-author,
+.title-page .book-contributor {
+  font-family: "EB Garamond", Garamond, serif;
+}
+.title-page .book-contributor {
+  text-align: center;
+  text-indent: 0;
+  font-size: 1.17em;
+  margin: 0.6em 0 0;
+}
+.title-page .book-author + .book-contributor {
+  margin-top: 3em;
+}
+.title-page .publisher-mark {
+  text-align: center;
+  text-indent: 0;
+  margin: 2em 0 0;
+}
+.title-page .publisher-mark + .book-publisher { padding-top: 0; margin-top: 0.5em; }
+.book-subtitle {
+  text-align: center;
+  font-size: 1.1em;
+  font-style: italic;
+  margin: 0;
+  padding-top: 5%;
+}
+
+.book-author {
+  text-align: center;
+  font-size: 1.3em;
+  margin: 0;
+  padding-top: 20%;
+  font-weight: normal;
+}
+
+.book-publisher {
+  text-align: center;
+  font-size: 1em;
+  margin: 0;
+  padding-top: 20%;
+  font-weight: normal;
+}
+
+/* Copyright page */
+.copyright-page {
+  margin: 2em 0;
+}
+
+.copyright-page p {
+  text-align: left;
+  margin: 0.8em 0;
+  text-indent: 0;
+  font-size: 0.9em;
+}
+
+/* Contents page */
+.contents-page {
+  margin: 2em 0;
+}
+
+.toc-title {
+  text-align: center;
+  font-size: 1.5em;
+  margin: 2em 0;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.toc-contents {
+  margin: 1em 0;
+  padding: 0;
+}
+
+.toc-item {
+  margin: 1em 0;
+  text-align: left;
+}
+
+.toc-content {
+  margin: 0;
+  text-indent: 0;
+}
+
+.toc-content a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.2s;
+}
+
+.toc-content a:hover {
+  text-decoration: underline;
+}
+
+.toc-item-title {
+  display: inline;
+}
+
+.toc-section-header {
+  margin: 2em 0 0.5em 0;
+}
+
+.toc-section-title {
+  font-weight: bold;
+  font-style: italic;
+  margin: 0;
+  text-indent: 0;
+}
+
+/* Chapter styles */
+.chapter {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.5em;
+  font-weight: bold;
+  margin: 3em 0 2em 0;
+  text-align: center;
+}
+
+p {
+  margin: 0 0 1em 0;
+  text-indent: 1.5em;
+  text-align: justify;
+  line-height: 1.6;
+}
+
+pre {
+  margin: 1em 0;
+  text-align: left;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-x: auto;
+  font-family: monospace;
+}
+
+/* First paragraph after chapter heading */
+.chapter p:first-of-type {
+  text-indent: 0;
+  margin-top: 1.5em;
+}
+
+/* Inline images */
+.image-container {
+  text-align: center;
+  margin: 1.5em 0;
+}
+
+.image-container img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Figures (resized images from editor) */
+figure {
+  text-align: center;
+  margin: 1.5em auto;
+  max-width: 100%;
+}
+
+figure img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+figure[data-align="left"] {
+  margin-left: 0;
+  margin-right: auto;
+  text-align: left;
+}
+
+figure[data-align="right"] {
+  margin-left: auto;
+  margin-right: 0;
+  text-align: right;
+}
+
+figcaption {
+  font-size: 0.85em;
+  text-align: center;
+  margin-top: 0.5em;
+  font-style: italic;
+}
+
+/* Audio blocks (non-VN) */
+.audio-block {
+  text-align: center;
+  margin: 1.5em 0;
+}
+
+.audio-block audio {
+  width: 80%;
+  max-width: 400px;
+}
+
+.audio-block .caption {
+  font-size: 0.85em;
+  font-style: italic;
+  margin-top: 0.5em;
+}
+
+/* Scene overrides — no indent, left-aligned */
+.scene p {
+  text-indent: 0;
+  text-align: left;
+}
+
+/* About author page */
+.about-author-page {
+  margin: 2em 0;
+}
+
+.about-author-page h1 {
+  text-align: center;
+  font-size: 1.5em;
+  margin: 2em 0;
+  font-weight: bold;
+}
+
+.about-author-page p {
+  text-align: left;
+  text-indent: 1.5em;
+  margin: 0 0 1em 0;
+}
+
+.about-author-page p:first-of-type {
+  text-indent: 0;
+}
+
+/* Navigation styles */
+nav h1 {
+  text-align: center;
+  font-size: 1.5em;
+  margin: 2em 0;
+  font-weight: bold;
+}
+
+nav ol {
+  list-style: none;
+  margin: 1em 0;
+  padding: 0;
+}
+
+nav li {
+  margin: 1em 0;
+  text-align: left;
+}
+
+nav a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.chapter a,
+.scene a,
+.copyright-page a {
+  color: #1a6fb5;
+  text-decoration: underline;
+  text-decoration-color: rgba(26, 111, 181, 0.4);
+}
+
+.chapter a:hover,
+.scene a:hover,
+.copyright-page a:hover {
+  color: #155a94;
+  text-decoration-color: rgba(21, 90, 148, 0.8);
+}
+
+
+/* ── SceneCraft autoplay immersive styles ──── */
+.sc-scene {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  background: #060608;
+  color: #c8c0b4;
+  overflow: clip;
+}
+.sc-scene .sc-bg {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+.sc-scene .sc-info {
+  display: none;
+}
+.sc-scene .sc-content {
+  max-width: min(88%, 52rem);
+  margin: 0 auto;
+  padding: 50vh 2rem;
+  font-family: Georgia, 'EB Garamond', serif;
+  font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+  line-height: 2;
+  position: relative;
+  z-index: 2;
+}
+.sc-scene .sc-dead-zone {
+  height: 50vh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 2rem;
+}
+.sc-scene .sc-dead-zone span {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: #2a2620;
+  font-style: italic;
+  font-family: 'SF Mono','Fira Code',monospace;
+}
+.sc-scene .sc-enter {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #c8c0b4;
+  margin-bottom: 3em;
+  padding-bottom: 1em;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  font-family: 'SF Mono','Fira Code',monospace;
+}
+.sc-scene .sc-exit {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #c8c0b4;
+  margin-top: 3em;
+  padding-top: 1em;
+  border-top: 1px solid rgba(255,255,255,0.03);
+  font-style: italic;
+  font-family: 'SF Mono','Fira Code',monospace;
+}
+.sc-scene .sc-dead-zone-after {
+  height: 70vh;
+}
+.sc-scene .sc-block {
+  margin-bottom: 1.6em;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  position: relative;
+  z-index: 2;
+}
+.sc-scene .sc-block.sc-vis {
+  opacity: 1;
+  transform: translateY(0);
+}
+.sc-scene .sc-block.sc-past {
+  opacity: 0.3;
+}
+.sc-scene .sc-block-dialogue {
+  color: #d4c090;
+}
+.sc-scene .sc-block-dialogue .sc-speaker {
+  font-family: 'SF Mono','Fira Code',monospace;
+  font-size: 0.65em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a08040;
+  display: block;
+  margin-bottom: 0.3em;
+}
+.sc-scene .sc-block-emphasis {
+  font-style: italic;
+  color: #e0c8b0;
+  text-align: center;
+}
+.sc-scene .sc-block-quote {
+  border-left: 2px solid rgba(200,192,180,0.3);
+  padding-left: 1.5em;
+}
+.sc-scene .sc-block-internal {
+  font-style: italic;
+  padding-left: 2em;
+}
+.sc-scene .sc-block-break {
+  text-align: center;
+  color: #3a3530;
+  letter-spacing: 0.3em;
+}
+.sc-scene .sc-block-h1 {
+  font-size: 1.8em;
+  font-weight: bold;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #c8c0b4;
+}
+.sc-scene .sc-block-h2 {
+  font-size: 1.4em;
+  font-weight: bold;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #c8c0b4;
+}
+.sc-scene .sc-block-h3 {
+  font-size: 1.15em;
+  font-weight: bold;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #c8c0b4;
+}
+.sc-scene .sc-block-divider {
+  border-top: 1px solid rgba(200,192,180,0.15);
+  margin: 1.6em 0;
+}
+.sc-scene .sc-block-linebreak {
+  height: 1.2em;
+  margin: 0;
+}
+.sc-scene .sc-block-sticky {
+  display: flex;
+  gap: 1.5em;
+  align-items: flex-start;
+  min-height: 300px;
+  margin-bottom: 1.6em;
+  position: relative;
+  z-index: 2;
+}
+.sc-scene .sc-block-sticky .sc-block {
+  margin-bottom: 0;
+}
+.sc-scene .sc-block-sticky .sc-sticky-img {
+  position: sticky;
+  top: 0;
+  width: 40%;
+  flex-shrink: 0;
+}
+.sc-scene .sc-block-sticky .sc-sticky-img input[type="checkbox"] {
+  display: none;
+}
+.sc-scene .sc-block-sticky .sc-sticky-img input:checked ~ .sc-enlarge-overlay {
+  display: block !important;
+}
+.sc-scene .sc-block-sticky .sc-sticky-img img {
+  width: 100%;
+  border-radius: 4px;
+  opacity: 0.9;
+}
+.sc-scene .sc-block-sticky .sc-sticky-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  padding-top: 15vh;
+}
+/* ── Sticky-image enlarge: collapse stacking contexts so overlay reaches root ── */
+body:has(.sc-sticky-img input:checked) .sc-scene .sc-content {
+  z-index: auto;
+}
+body:has(.sc-sticky-img input:checked) .sc-block-sticky {
+  z-index: auto;
+}
+body:has(.sc-sticky-img input:checked) .sc-sticky-img {
+  position: static;
+}
+.sc-scene a {
+  color: #e8c078;
+  text-decoration: underline;
+  text-decoration-color: rgba(232, 192, 120, 0.4);
+}
+.sc-scene a:hover {
+  color: #f0d898;
+  text-decoration-color: rgba(240, 216, 152, 0.7);
+}
+/* ── Autoplay footer extras ──── */
+.footer-scene {
+  color: rgba(255,120,68,0.35);
+  font-family: 'SF Mono','Fira Code',monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  margin-left: 12px;
+}
+.footer-scene-label {
+  color: #777;
+}
+.footer.autoplay-footer {
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.autoplay-footer .footer-info {
+  flex: 1 1 240px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.autoplay-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  color: #e0e0e0;
+  font: 14px/1.4 system-ui, sans-serif;
+}
+.autoplay-pace-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.autoplay-pace-picker[hidden] { display: none; }
+.autoplay-speed-range {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.autoplay-speed-range input {
+  width: 180px;
+  max-width: 38vw;
+  accent-color: #ffad80;
+  cursor: pointer;
+}
+.autoplay-controls output {
+  min-width: 76px;
+  font-variant-numeric: tabular-nums;
+}
+.autoplay-controls .footer-status {
+  color: #ffe6d7;
+  background: #543623;
+  border: 1px solid #bd8b69;
+  border-radius: 999px;
+  padding: 7px 16px;
+  min-width: 78px;
+  font: inherit;
+  cursor: pointer;
+}
+.autoplay-controls button:focus-visible,
+.autoplay-controls input:focus-visible {
+  outline: 2px solid #a9d6ff;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .autoplay-footer .footer-info { display: none; }
+  .autoplay-controls { flex: 1; justify-content: flex-start; }
+}
+
+
+/* ── Dark mode ─────────────────────────────── */
+
+body.dark-mode {
+  background: #121212;
+  color: #e0e0e0;
+}
+
+body.dark-mode .dialogue {
+  border-left-color: rgba(200, 200, 200, 0.25);
+}
+
+body.dark-mode .toc-content a:hover {
+  color: #ccc;
+}
+
+body.dark-mode img {
+  opacity: 0.9;
+}
+
+body.dark-mode .scene-audio {
+  border-color: rgba(200, 200, 200, 0.15);
+}
+
+body.dark-mode .chapter a,
+body.dark-mode .scene a,
+body.dark-mode .copyright-page a {
+  color: #5bb8f5;
+  text-decoration-color: rgba(91, 184, 245, 0.4);
+}
+
+body.dark-mode .chapter a:hover,
+body.dark-mode .scene a:hover,
+body.dark-mode .copyright-page a:hover {
+  color: #7dcaff;
+  text-decoration-color: rgba(125, 202, 255, 0.8);
+}
+
+/* ── Sticky Footer ─────────────────────────── */
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #1a1a1a;
+  color: #ccc;
+  padding: 12px 20px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.9em;
+  z-index: 1000;
+}
+
+.footer-info {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.footer-title {
+  font-weight: bold;
+  color: #707070;
+}
+
+.footer-author {
+  color: #999;
+}
+
+.footer-copyright {
+  color: #777;
+}
+
+.theme-toggle {
+  background: none;
+  border: none;
+  font-size: 1.4em;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.playhead-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 4px;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+}
+.playhead-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.playhead-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: #ff7844;
+  transition: opacity 0.2s;
+}
+.playhead-toggle.sc-off svg {
+  opacity: 0.35;
+}
+
+.footer-buttons {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+/* ── Responsive ────────────────────────────── */
+
+@media (max-width: 600px) {
+  body {
+    margin: 0.5em;
+    padding-bottom: 70px;
+  }
+
+  .book-title {
+    font-size: 1.5em;
+  }
+
+  h1 {
+    font-size: 1.3em;
+  }
+
+  .footer {
+    padding: 10px 15px;
+    font-size: 0.8em;
+  }
+
+  .footer-info {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+}
+  </style>
+</head>
+<body class="dark-mode">
+
+  <section class="cover-page" style="text-align:center; margin:0; padding:2em 0;">
+    <img src="images/cover.jpg" alt="Cover" style="max-width:100%; max-height:90vh; object-fit:contain;"/>
+  </section>
+<section class="title-page"><h1 class="book-title">THE TWELVE BOBS OF CHRISTMAS</h1>
+<p class="book-author">Written by Scott Bradfield</p>
+<p class="book-contributor">Illustrated by Clee Smith</p>
+<p class="publisher-mark"><img class="publisher-logo" src="images/015.png" alt="" style="width:1in;max-width:100%;height:auto;max-height:1in;object-fit:contain"/></p>
+<p class="book-publisher">Red Rabbit Books: London and San Francisco</p></section>
+
+  <section class="copyright-page" id="section-1">
+<div xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
+  <section class="copyright-page" epub:type="copyright-page">
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<p xmlns="http://www.w3.org/1999/xhtml">Copyright © 2027 by Scott Bradfield</p>
+<p xmlns="http://www.w3.org/1999/xhtml">All rights reserved.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">No part of this book may be reproduced in any form or by any electronic or mechanical means, including information storage and retrieval systems, without written permission from the author, except for the use of brief quotations in a book review.</p>
+
+  </section>
+</div>
+  </section>
+
+  <div class="contents-page">
+    <h1 class="toc-title">CONTENTS</h1>
+    <div class="toc-contents">
+      <div class="toc-item"><p class="toc-content"><a href="./autoplay.html#section-3"><span class="toc-item-title">1. BOB SLEEPING ON AN ARMY COT</span></a></p></div>
+      <div class="toc-item"><p class="toc-content"><a href="./autoplay.html#section-4"><span class="toc-item-title">2. MINCING MEESE</span></a></p></div>
+      <div class="toc-item"><p class="toc-content"><a href="./autoplay.html#section-5"><span class="toc-item-title">3. EX-WIVES</span></a></p></div>
+      <div class="toc-item"><p class="toc-content"><a href="./autoplay.html#section-6"><span class="toc-item-title">4. IRISH HILLS</span></a></p></div>
+      <div class="toc-item"><p class="toc-content"><a href="./autoplay.html#section-7"><span class="toc-item-title">5. GOLDEN BEARS</span></a></p></div>
+      <div class="toc-item"><p class="toc-content"><a href="./autoplay.html#section-8"><span class="toc-item-title">6. THUGS A-THUGGING</span></a></p></div>
+      <div class="toc-item"><p class="toc-content"><a href="./autoplay.html#section-9"><span class="toc-item-title">7. MISSING GRANDPAS</span></a></p></div>
+      <div class="toc-item"><p class="toc-content"><a href="./autoplay.html#section-10"><span class="toc-item-title">8. TWANGS A-TWANGIN’</span></a></p></div>
+      <div class="toc-item"><p class="toc-content"><a href="./autoplay.html#section-11"><span class="toc-item-title">9. ACCIDENTAL LUNCHES</span></a></p></div>
+      <div class="toc-item"><p class="toc-content"><a href="./autoplay.html#section-12"><span class="toc-item-title">10. SFES</span></a></p></div>
+      <div class="toc-item"><p class="toc-content"><a href="./autoplay.html#section-13"><span class="toc-item-title">11. COSGROVES DANCING</span></a></p></div>
+      <div class="toc-item"><p class="toc-content"><a href="./autoplay.html#section-14"><span class="toc-item-title">12. BOBBING GRANDPAS</span></a></p></div>
+      <div class="toc-item"><p class="toc-content"><a href="./autoplay.html#section-15"><span class="toc-item-title">REPRISE</span></a></p></div>
+      <div class="toc-item"><p class="toc-content"><a href="./autoplay.html#section-16"><span class="toc-item-title">BEEP BEEP BEEP BEEP…</span></a></p></div>
+      <div class="toc-item"><p class="toc-content"><a href="./autoplay.html#section-17"><span class="toc-item-title">About the Author</span></a></p></div>
+    </div>
+  </div>
+
+  <div class="sc-scene" id="section-3" data-sc-config='{&quot;wallpaperFilename&quot;:null,&quot;wallpaperOpacity&quot;:0.25,&quot;wallpaperPosition&quot;:&quot;center&quot;,&quot;ambientFilename&quot;:null,&quot;ambientVolume&quot;:0.5,&quot;ambientLoop&quot;:true,&quot;fadeIn&quot;:2,&quot;fadeOut&quot;:3,&quot;dialogueClips&quot;:{},&quot;dialogueVolume&quot;:0.8,&quot;stickyClips&quot;:{},&quot;stickyVolume&quot;:0.8,&quot;paraClips&quot;:{},&quot;paraVolume&quot;:0.8}' data-sc-title="1. BOB SLEEPING ON AN ARMY COT">
+    <div class="sc-bg"></div>
+    <div class="sc-info"></div>
+    <div class="sc-content">
+      <div class="sc-dead-zone"><span>&nbsp;</span></div>
+      <div class="sc-enter">1. BOB SLEEPING ON AN ARMY COT</div>
+      <div class="sc-block" data-idx="0" style="text-align:left"><img src="images/001.jpg" alt="001" style="max-width:260px;border-radius:4px;opacity:0.9;display:block"/>
+          <span style="font-family:'SF Mono',monospace;font-size:0.55em;color:#5a554e;letter-spacing:0.06em;margin-top:0.4em;display:block">001</span></div>
+      <div class="sc-block sc-block-para" data-idx="1">On the first day of Christmas, Bob moved to San Francisco in back of a turnip truck driven by the ghost of Nancy Pelosi, who often shouted back at him over her shoulder: “But I’m not dead yet!” To which Bob periodically replied: “Does it matter?” But since it was the holidays, even the ghost of Nancy Pelosi deserved to be treated with just a little bit less than respect, and so Bob bit his tongue. (“Ouch.”) Getting off in the Tenderloin with his army cot folded under one arm, and his Grandpa’s second-best suitcase loaded with Bob’s third-best belongings–not to mention several sandwiches assembled and packed by Auntie Foresight–Bob settled into his new home in the garage of a shut-down Burger King–which measured ten by fifteen feet, with crumbling plaster walls and spidery rafters. (Just the way Bob liked his rafters, by the way.) Outside, the sidewalks were populated by fentanyl addicts who were often indistinguishable from their fentanyl suppliers–and countless squat middle-eastern helmeted men on motorbikes festooned with the Doorgrub insignia–a cartoon of a smiling grub chewing on a triangle of pepperoni pizza. (At least Bob hoped it was pepperoni.) From what Bob was told by several handsome young gay real estate agents who presented him with the keys, the place was a steal at only $3700 per month–which included several free housewarming gifts: a jar of home-made jam, another jar of home-harvested raw honey, and front row tickets to the recently panned stage adaptation of The Wizard of Oz–Snowscape Edition!, in which the several real estate agents performed the holiday-adapted fantasy classic in a dazzling array of gowns, two foot tall fake pompadours, and accompanied by at least three dozen flying monkeys shipped in from a location to be named later.</div>
+      <div class="sc-block sc-block-para" data-idx="2">“Try not to be impressed that these seats are in the front row, since front row is all we got,” the real estate agents confessed. “And that’s because all the other rows have been converted into loft apartments for recently graduated AI executives at seventeen thousand dollars per month on a twelve year lease. Boy, if you didn’t already have this cool garage, those rows up in the balconies are an even bigger steal!”</div>
+      <div class="sc-block sc-block-para" data-idx="3">Bob was so exhausted from shouting all afternoon at the ghost of Nancy Pelosi that he shuffled into his new garage, ate all of Auntie Foresights (delicious) sandwiches, and lay down on his army cot to take in the wonders of his new home–a festive paradise decorated with strings of cracked multi-colored lightbulbs, soiled tinsel strung on a long dead potted bougainvillea, and crumpled balls of aluminum foil hung from the walls with coat hangars and paper clips. And just as he fell asleep he heard the lightening-sharp voices of very tiny carolers: “Ding dong merrily on high! The meeses are joyously singing!” At least, Bob thought just before he fell deep into a well-earned slumber, “I sure hope they’re meeses. If it’s that damn Pelosi woman again, I’ll scream.”</div>
+      <div class="sc-exit">&nbsp;</div>
+      <div class="sc-dead-zone-after"></div>
+    </div>
+  </div>
+
+  <section class="chapter" id="section-4">
+    <h1>2. MINCING MEESE</h1>
+<div xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
+  <section class="chapter" epub:type="chapter">
+    
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<figure xmlns="http://www.w3.org/1999/xhtml">
+  <img src="images/002.jpg" alt="002" />
+</figure>
+<p xmlns="http://www.w3.org/1999/xhtml">The good news (Bob decided the next morning) was that they were meeses–and the most familiar meeses in all the three paragraph stories that Bob had featured in so far–none other, in fact, than Archibald Cox and Kidney J. Flabbergast. After many luxurious (and smelly) years of living in Bob’s old ‘89 Plymouth Sundance, the aforementioned meeses had wisely decided to seek a new home shortly after Bob’s noble mechanical steed exploded–for what was almost certainly the second time. “It may have had something to do with the fact that you never changed the oil, or filled the radiator, or added oil or transmission fluid, or did any of those other things that car owners normally do when they don’t want to have their cars explode–for the second time! Anyway, we love our new digs up here in the spidery rafters of your lovely Tenderloin garage, which is why we pulled out all the stops to decorate the place with such splendid aluminum-foil baubles and so forth. And what about those mince pies we baked in this busted down toaster oven we recovered from a local dumpster? They’re delicious! (And even if they aren’t delicious, they’re free!)”</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Gratefully, Bob had slept through the previous paragraph, and only awoke in time to hear the garage door close softly with a less raucous than usual clatter as the meeses, loaded down with mince pies, took themselves off down Polk Street to seek amorous adventures in the arms of local female meeses. (“Eeek eek!”) After all, the early nights of winter are a fine time for frolicsome meeses, and Archibald and Kidney were as frolicsome as meeses ever got.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Bob, on the other hand, had lost track of the frolic. He was middle-aged, alone in a garage, bereft of the lovely green and amber hills of San Luis Obispo, out of work, born to die, underpaid, poorly groomed, sadly attired, lost for illusions, cranky as hell, responsible for nobody, slow on the draw, angry at life, happy when drinking, serendipitous–and ready for Christmas as all get out. “I love the holidays!” Bob shouted at the departing, tiny figures of his old meese roommates who had now become his new meese roommates. “Bring on the festive lights and good cheer!”</p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+
+  </section>
+</div>
+  </section>
+
+  <section class="chapter" id="section-5">
+    <h1>3. EX-WIVES</h1>
+<div xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
+  <section class="chapter" epub:type="chapter">
+    
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<figure xmlns="http://www.w3.org/1999/xhtml">
+  <img src="images/003.jpg" alt="003" />
+</figure>
+<p xmlns="http://www.w3.org/1999/xhtml">Part of Bob’s Christmas Miracle (if he were ever to achieve one) would probably involve his endlessly tragic love life, which had most recently collapsed with the affections of Thomasina Boswell, a middle aged (and loving it) former lady pro-wrestler and rising thrift store entrepreneur. “Something about that loser just brought out the lady pro-wrestler in me,” Thomasina often opined to her friends, Zombie Juliet and Trixie Belden, back at Bob’s former drinking pit stop, McCarthy’s. “But then one morning after an especially energetic bout of leg-wrestling, I unhappily awoke to the true reality of Bob. And boy was that a mistake.”</p>
+<p xmlns="http://www.w3.org/1999/xhtml">“It just suddenly flashed across my brain,” Thomasina continued, with the delivery of their second pitcher of Margaritas, “like the Battle of Berlin: I didn’t love Bob, I didn’t respect Bob, and I didn’t have any idea why I’d even started dating Bob except it may have had something to do with the fact I forgot to have my head examined after my last unsuccessful heavyweight tag-team challenge in Vegas. I’m not saying I don’t want to see Bob again, because I do, and that’s probably because I still haven’t done the head exam thing yet. But I’m a good woman who needs a good man and since good men are few and far between on the central coast, Bob will just have to do. The reason I’m telling you girls all this is I need someone to feed my dog while I’m away in San Francisco, trying to figure a way to sleep in the same army cot as You Know Who. My dog’s name is Butch Leavenworth; he’s a sweet, noble creature who knows more than he should about Bob’s various ex wives–a lot more, in fact, than Bob seems to, since he forgot to tell me he’d even been married before–let alone x-number of times. Anyway, I’m taking the Amtrak to Seattle tomorrow night so I can reflect on the pointlessness of extending my affair with Bob before I turn around and head back to San Francisco, and if you girls want me to send you anything–frozen lobster, Pokemon cards, human flesh, umm–frankly, Zombie Juliet, I’m not going down that road ever again–so just let me know what you need other than human flesh and I’ll do my best. By the way, are those any of Bob’s ex-wives down there at the other end of the bar? And why are they looking at me so severely?”</p>
+<p xmlns="http://www.w3.org/1999/xhtml">And down at the other end of the bar, Cassandra Knye–the notable goth Gothic novelist who looked (like most women) increasingly attractive the longer she had successfully remained divorced from Bob–replied: “Enjoy Seattle!”</p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+
+  </section>
+</div>
+  </section>
+
+  <section class="chapter" id="section-6">
+    <h1>4. IRISH HILLS</h1>
+<div xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
+  <section class="chapter" epub:type="chapter">
+    
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<figure xmlns="http://www.w3.org/1999/xhtml">
+  <img src="images/004.jpg" alt="004" />
+</figure>
+<p xmlns="http://www.w3.org/1999/xhtml">Back in SLO, nobody really misses Bob–except perhaps for the wild Irish Hills, where Bob had often roamed drinking his mason-jars filled with lukewarm Ol’ Sourpuss Boubon and/or Ol’ Sourpuss Clam Chowder. And perhaps The Redactor, who misses the warm feculent aroma Bob left behind in his favorite (and eventually the Redactor’s favorite) napping place underneath the pool table in the Faculty Room at C.L. Smith Elementary. That crazy ol’ Bob sure knew all the great places for taking naps! reflected the mildly lonely-for-Bob Redactor, who is always looking for secure places to hide from the unwelcome offers to substitute teach classes for the countless army of Cosgroves who seemed to be everywhere these days–except, of course, teaching in their assigned classrooms.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">“For while I actually enjoy shaping and molding the impulsive young boys and girls of San Luis Obispo,” the Redactor confided to the new woman in his life, the red-haired former librarian, “it turns out I haven’t completely escaped my former profession of redacting documents for the evil geniuses of our world. This is because my replacement, Dirty Pierre, had to go disappearing into the universe with the grotesquely amorous Elon Musk and Pam Bondi, leaving me to face the biggest redaction job to hit Washington D.C. since the last one, and of course I’m talking about the new Jared Kushner International Library and Bingo Parlor, where they seem to feel they’re going to need a whole damn crapload of redacting. Well, hell, I might as well make the most of it, charge them double time, and redact every damn thing they send at me, such as Ivanka’s Christmas “wish lists” from 2001 through last week, Jared’s travel itineraries, and probably most loathsome of all, the soon-to-be campaign-related bestseller from Marco Rubio entitled, Marco Rubio’s Sweaty Christmas Tales for Sweaty, Swarthy Children Who Talk Tough About Nothing, the very first tale of which came out as follows:</p>
+<p xmlns="http://www.w3.org/1999/xhtml">“Once upon a XXXX there was a XXX and a XXXXX who went to XXXXX Island to spend time with [lots of mature young women who enjoyed discussing foreign policy with older men.] Donald XXXX was there and Lord Peter XXX and XXXX Clinton was there and even Hilary XXXXX brought her bongos XXXXX in a one horse open sleigh! Hey! Everybody had a great time XXXXX and XXXXX and even Marco Rubio wished he could’ve XXXXX with the best of them but never XXXX! Some day Little Marco will be big he-man XXXX Marco and he can XXXX and XXXX all night long his XXXX will be so proud! Hey!”</p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+
+  </section>
+</div>
+  </section>
+
+  <section class="chapter" id="section-7">
+    <h1>5. GOLDEN BEARS</h1>
+<div xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
+  <section class="chapter" epub:type="chapter">
+    
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<figure xmlns="http://www.w3.org/1999/xhtml">
+  <img src="images/005.jpg" alt="005" />
+</figure>
+<p xmlns="http://www.w3.org/1999/xhtml">The golden bears, formerly of Los Osos, have taken an illegal attic studio sublet on the Van Nuys corridor for only $5,300 a month, not including utilities, access to main corridors, kitchen privileges, a door to hang their many hats on, either liberty or equality with the great mass of humanity who daren’t speak their name, and a collective desire to get their own back against the variously sized and flavored human beings who stole their land, turned their parents into bear-kebabs, and erected some of the ugliest strip malls in world history–none of which even permitted these aforementioned bears to shop, dine, or acquire club card. “And if you think that’s one hell of an opening sentence,” Papa John Golden Bear announced at the first family gathering at Limoncello’s outdoor deli on Civic Center Square, “wait till you see some of the even hairier ones that are bound to come later! Or my name ain’t Papa John Golden Bear!”</p>
+<p xmlns="http://www.w3.org/1999/xhtml">“Hey, can you guys keep it down!” shouted an armed security provider in a tight-fitting dark blue Armani suit. “The major’s talkin’ here!” The golden bears looked up from their various sandwiches–eggplant parmagiana, BLT, pastrami with havarti cheese, Black Forest ham… (You get the picture.) And what they saw next really made their fur bristle–Mayor Lurie, in a slightly darker blue Armani suit than that worn by his security personnel–was showing the insides of his sandwich to a hand-held video camera wielded by none other than Bob’s estranged (from nobody but Bob) little sister, Darlene “the Rock” Verhoeven Johnson. “Just look at this baby!” Lurie was pitching this sandwich as if it were like no other sandwich that had come before. “It’s a sandwich! You gotta eat it! Come to San Francisco and eat lotsa sandwiches. And don’t pay taxes–if you’re rich and like tuh eat sandwiches. If you’re that kinda guy you belong here!”</p>
+<p xmlns="http://www.w3.org/1999/xhtml">At which point the golden bears shared one long slow round-robin-glance of mutual understanding, put down their sandwiches, and exclaimed with one voice: “Yummy! And we’re talking that guy in the dark blue Armani–not that deal with all the french bread and mayo!”</p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+
+  </section>
+</div>
+  </section>
+
+  <section class="chapter" id="section-8">
+    <h1>6. THUGS A-THUGGING</h1>
+<div xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
+  <section class="chapter" epub:type="chapter">
+    
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<figure xmlns="http://www.w3.org/1999/xhtml">
+  <img src="images/006.jpg" alt="006" />
+</figure>
+<p xmlns="http://www.w3.org/1999/xhtml">Of all Bob’s fellow emigres from the lovely coastal town of SLO, perhaps the most successfully relocated would have to be the high-ranking member of New Labour, peer of the realm (when nobody’s looking), and privy to the purses of wealthy donors everywhere–the highly esteemed and endlessly dishonorable Lord Peter Mandelpants aka Lord Peter Hot Pants and most recently aka Lord Peter Nopants. This guy can do everything! And deserves the exciting new title of Baron of Holloway Prison appointed to him by his cellmates, Dr. and Mrs. Mabuse and their hench-persons, Rocko, Fantomas and Cy Sperling.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">“Ouch. Eek! Oof! Cease and desist, yon varlets! Ouch! Ouch! I’m now Baron Lord Peter No Pants, thank you very much, and where did you put my pants, anyway! I’m a high ranking member of the New Labour Party, gosh darn it, and well-deserve my close relationship to those other esteemed and dishonorable peers, Tony Blair and Gordon Brown, oh boy do they like my donors! And should I add–Ouch! Eek! Oof! This is too much, please! Put down those paddles, tire irons, and that oddly fetching leather whip which reminds me so much of my drinking companion back at Giuseppe’s Bar and Grill! And while you pause to pass around that festive tankard of bubbling Ol’ Sourpuss Egg Nog–the result of stirring together equal helpings of Ol’ Sourpuss Bourbon and Ol’ Sourpuss Clam Chowder–I must confess to being puzzled by the title of this chapter, which promises to feature six thugs a-thugging whereas I can only count the five of you. Unless you’re counting that new figure being escorted to our cell door by the turnkeys, who is himself escorting that large easel and the tray of pastels! Who are you, kind sir, have you come to help your noble Baron fend off these lowly varlets? And what might your intentions be with yon bed board clasped in your firm muscly hairy manly hands? Ouch, I say! Eek! Ooof! And so forth!”</p>
+<p xmlns="http://www.w3.org/1999/xhtml">For of course there are six cots in the cell, and since Baron Lord Peter has been committed to sleeping on the concrete floors with only his memories of Epstein Island to keep warm, there’s plenty of room for their new cellmate–none other than California Coast prize-winning Plein Air genius of tender tinctures and pastel shadows, Diamond Dog Bowie-Brazil! “Make room for me, boys!” Diamond Dog shouts as he swings his equipment into the already cramped cell. “I can’t feel the pulse of nature in my canvas until first I’ve inflicted a man-sized amount of pain on someone who deserves it and look–it’s Lord Peter No Pants his damn self! Cheerio! Ta ta! And did I say, Cheerio!?”</p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+
+  </section>
+</div>
+  </section>
+
+  <section class="chapter" id="section-9">
+    <h1>7. MISSING GRANDPAS</h1>
+<div xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
+  <section class="chapter" epub:type="chapter">
+    
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<figure xmlns="http://www.w3.org/1999/xhtml">
+  <img src="images/007.jpg" alt="007" />
+</figure>
+<p xmlns="http://www.w3.org/1999/xhtml">Eating stale donuts on a bus bench just wasn’t the same for Bob Johnson since moving to San Francisco, since it lacked all the crucial ingredients of eating stale donuts on a bus bench back in San Luis Obispo. For instance, there wasn’t that pleasant blanketed feel of the yellow sun settling all over his face and arms. And the air seemed pale without happy greetings being continually launched his way by the marvelous local wildlife. (“Ploop!” the contrite local seagull, Bucky Alexander, had often called down from overhead. “And that goes for me double!” would chime in his lovely wife, Brandi.) But most of all, eating day-old donuts on a bus bench just wasn’t the same without Bob’s Grandpa there to keep him company, and provide lots of absorbing repartee and conversational banter. (“Who ate the ones with all the sprinkles?” “It wasn’t me grandpa. It was you who ate the ones with all the sprinkles!”) Bob had never thought he would miss his Grandpa for very long, since there was something about him that was so old and faded he was almost gone anyway. So Bob was at once surprised and disheartened to receive a visit from the creature who admired Grandpa almost as much as Bob, and that was of course Stevie Nix, the once lonely (but since meeting Grandpa, lonely no-more) vulture. Whn Stevie came gliding down out of the preternaturally (for SF) blue sky, Bob was just finishing off a rather banged up maple bar.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">“Nobody’s seen your Grandpa since Thanksgiving,” Stevie told him, poking her long scaly beak into the various battered donut bags Bob had looted from Axx-Holes Donuts on Polk Street. “There we were, canoodling on our bus bench shortly after being thrown out of Monumental Li’s house when the turkey was exhausted, and suddenly your Grandpa grew really stiff and smelly, just the way I liked him. I pecked a bit off his bristly cheeks and eyebrows and he didn’t move at all. His eyes were wide open and yet he wasn’t doing what he usually did when his eyes were wide open–by which I mean he wasn’t snoring. I actually ran off to the local Smart and Final (and We Mean Really Final!) for some Red Bull but when I got back, your Grandpa was gone, and he wasn’t the only Grandpa who’d gone missing. Yo Yo Ma’s Grandpa (often neglected in favor of Yo Yo Ma’s Ma Ma’s Ma Ma). And Dewboy Fairchild’s Grandpa–nobody’d seen him since the state fair, where he was last seen eating too much chocolate covered bacon. Suzy Banshee’s Grandpa–ditto, and how many Grandpa’s does that come to? Three? Four. There were at least a few other grandpas on the missing list… anyway, just trust me on this, there were at least seven of them. Or we wouldn’t presume to bring this whole mess into the seventh stanza of this story. Or my name ain’t Stevie Nix.”</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Bob was so concerned, that he replaced the half-eaten cinnamon roll in his lap and ran his sugar-frosted hand through his mussy hair, making it slightly less mussy. At which time he espied Mayor Lurie hustling into the Civic Center, flanked by his Armani clad security personnel, hefting a velour bag of sandwiches pilfered from the local shopkeepers like a chipmunk hoarding winter nuts in a hollowed out tree. It just didn’t make any damn sense, Bob reflected. He was the goddamn mayor. Why the hell would he store away sandwiches for the winter when there were so many delicious day old donuts he could hoard away instead?</p>
+
+  </section>
+</div>
+  </section>
+
+  <section class="chapter" id="section-10">
+    <h1>8. TWANGS A-TWANGIN’</h1>
+<div xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
+  <section class="chapter" epub:type="chapter">
+    
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<figure xmlns="http://www.w3.org/1999/xhtml">
+  <img src="images/008.jpg" alt="008" />
+</figure>
+<p xmlns="http://www.w3.org/1999/xhtml">“A Bob Johnson Chrissimus,” by Tex Mex “Chinchilla” Sumter-Lee,</p>
+<p xmlns="http://www.w3.org/1999/xhtml">© Consolidated Hucksters, Inc.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">‘Twere the naht afore Chrissimus</p>
+<p xmlns="http://www.w3.org/1999/xhtml">when all through that thar isthmus</p>
+<p xmlns="http://www.w3.org/1999/xhtml">naht a cre-uh-tur was stirrin’</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Naht even them thar vermin</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Bob was all a nestlin’ on his squeaky army cot</p>
+<p xmlns="http://www.w3.org/1999/xhtml">after smokin’ too much-uh Tornado’s pot</p>
+<p xmlns="http://www.w3.org/1999/xhtml">He’d just moved his bed to SF from SLO</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Makin’ his dreams all resplendent with a holiday glow</p>
+<p xmlns="http://www.w3.org/1999/xhtml">When suddenly a clatter arrived outside his garage</p>
+<p xmlns="http://www.w3.org/1999/xhtml">And came howling cross the yard a Santa costume worn by Nigel Farage</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Who didn’t love nothin more than recitin’</p>
+<p xmlns="http://www.w3.org/1999/xhtml">the abuses of all furriners–‘specially the Vikin’s</p>
+<p xmlns="http://www.w3.org/1999/xhtml">At which point the Christmas Assassin drove up in his sleigh</p>
+<p xmlns="http://www.w3.org/1999/xhtml">A Chevy Volt with lotsa tinsel and cotton balls displayed</p>
+<p xmlns="http://www.w3.org/1999/xhtml">And slammed Nigel’s fake whiskers with two terrible pies</p>
+<p xmlns="http://www.w3.org/1999/xhtml">One an extract of mule-turds, t’other just pure mayonaiiize!</p>
+<p xmlns="http://www.w3.org/1999/xhtml">T’was thus the way Bob spent his first Chrissimus eve</p>
+<p xmlns="http://www.w3.org/1999/xhtml">And loved his garage got so much he swore never to leave!</p>
+<p xmlns="http://www.w3.org/1999/xhtml">(How many pahr-graphs ’t'were that’n? Maybe eleven? Oh crap.)</p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+
+  </section>
+</div>
+  </section>
+
+  <section class="chapter" id="section-11">
+    <h1>9. ACCIDENTAL LUNCHES</h1>
+<div xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
+  <section class="chapter" epub:type="chapter">
+    
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<figure xmlns="http://www.w3.org/1999/xhtml">
+  <img src="images/009.jpg" alt="009" />
+</figure>
+<p xmlns="http://www.w3.org/1999/xhtml">It’s been several months since Bob has been on an accidental date with the winsomest girl on the central coast, Trixie Belden, so when he found her sitting beside him in a banquette at “La Boulangeriest Boulangerie” in Hayes Valley sharing a croque monsieur, it seemed like neither a surprise nor an accident. “The funniest part is that I don’t even know what a croque monsieur is; it was just sitting here, partially eaten, in the middle of the table when I sat down. “Y’see my grandpa went missing a while back and I’m just catching up to the fact I’ve got to find him before all these stale donuts I’ve been saving for him go bad. And now here I am siting at this crumb-strewn table with the winsomest girl I almost accidentally married. Of all the Bob Johnsons in the world, I must be about the Bob Johnsoniest!”</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Trixie has never looked better, healthier, or more winsome. Even though she has suffered her fair share of heartache in the last few months, she has come out the other side of it with a smile on her face and a song in her heart. “Clam Hardass is a good man,” she opined to Bob. (Bob was the sort of guy women loved to tell their troubles to since he never remembered what they told him long enough to tell them to somebody else). “Clam is a kind man. Clam has even learned to love a girl like a girl likes to be loved, but it just wasn’t meant to be for us. Sure, I loved the way he talked in a tough, streetwise vernacular, being a former private dick on the hardest hard streets of the hardest flea-bitten rump of the central coast. (See, now I’m doing it.) And I especially loved that he had retired from that low-life profession and stopped carrying guns in his pocket, and was simply glad to see me. But he was also a difficult man who only had time for me on Tuesdays and Thursdays when he wasn’t working, or playing ten card Texas Hold’em and Weep at the new casino in SLO. It’s called Soiled Tables and it’s run by Druids on South Higuera. Apparently Druids can predict the future so the house is always supposed to win. Except, of course, when Clam plays. So often that the Druids are losing their socks and boy–do they have smelly feet!”</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Bob was glad to accidentally have lunch with Trixie. He was also glad their accidental marriage had accidentally gone off the rails before anybody got hurt. But he just wished he could carry on doing what he had been doing when she showed up–which was look under every table, and into every alleyway, for his missing Grandpa. “I’m worried because Grandpa can go without eating or sleeping for many weeks at a time; he’s sort of like a tortoise that way. But he can’t bear to miss a Christmas morning without having the love of his life, my Grandma, Monumental Li, throwing him out of her bed (into which he usually creeps on Christmas Eve.) There’s something about her screaming at him that kicks his hormones into gear so he can enjoy the rest of the year… now look… this is suspicious. Do you see this so-called croque monsieur? See the edges of the half-eaten parts where some tiny little teeth have been gnawing? Those aren’t the work of mice or insects. Those are the marks of my Grandpa’s tiny teeth! I think Grandpa’s been here! But now where has he gone? This is like Where’s Waldo only not as much fun. And that’s coming from a guy who hates Where’s Waldo!”</p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+
+  </section>
+</div>
+  </section>
+
+  <section class="chapter" id="section-12">
+    <h1>10. SFES</h1>
+<div xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
+  <section class="chapter" epub:type="chapter">
+    
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<figure xmlns="http://www.w3.org/1999/xhtml">
+  <img src="images/010.jpg" alt="010" />
+</figure>
+<p xmlns="http://www.w3.org/1999/xhtml">Pursuant to RHOMBOIDAL FANTASY EXTREMIS and despite HORTICULTURAL LEANINGS, the final volumes of Detective Stud Thunderbolt’s notable but barely prescient Bug Suckler novels reflected a pristine, however, tripartite, affection for REMAINING VISIONARY TROPES and HOLIDAY DELUSIVENESS. Featuring recurring (and resurgent) figures from HIGH FANTASY and META-YEARNING GOLDEN AGE MEME-DRONES, with an almost whimsical sense of SELF REGARDING SOLIPSISM related to perhaps its MILITARY NARRATIVE IN SPACE V HITCHHIKING. Needless to enunciate, Thunderbolt’s NOM DE PLUMIER nom de plume of Robbert E. Hinnelleinn failed to inaugurate the sort of BEMUSED STARSPHERE affectations achieved by younger, healthier sub-generic categorization. Featuring a limited number of subjunctive clauses, allowing for less than adequate glimpses of stellar wonderment and/or dead-pan seriousness, the last in the endless SHARECROPPING SERIES portends generic tropes reminiscent of PONDERING POLDERS (not to be adumbrated with POLDER PODCASTING) with reference to GOLDEN AGE WONDERMENT as FARCE. The final soon-to-be-released volume in the Bug Suckler franchise may be as final as they get. [JC/DL/PN/RSVP/LMNOP.]</p>
+<p xmlns="http://www.w3.org/1999/xhtml">To which Stud Thunderbolt, prone on his bucking hospital bed, exclaimed: “BZZZZZT!” Since this was precisely the moment when his care-giver, Nurse Ratchet, inserted his pink finger into the nearest electrical outlet. “I can’t BZZZZZT or BZZZZT unless I BZZZZT! Turn off the damn BZZZZT! And I really BZZZT this time!”</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Being as this was the holidays, Stud’s primary caregiver (if you can call it “caring”), Nurse Ratched, didn’t honor his request–since she was more partial to providing Stud’s fellow care-recipients a suitable Christmas glow. Having forgotten to string lights on the collapsible Christmas Yule Tree in the main foyer of Never Die Young, Inc.–the cheapest and most highly regarded senior care facility in Los Osos–Nurse Ratched has been using Stud’s hourly “coherency treatments” to provide just enough flashing and sparkling to attract some of the facility’s least attentive patients, who gathered around Stud’s bed like squirrels attending a chestnut-scented campfire. “You keep doing what you’re good at, Stud! Which is producing pulse-pounding space adventures about mammary-obsessed alien insect-giants, and I’ll do what I do best! Which is provoking your brain into bursts of brilliance. And then all we need is the cinematic genius, Paul Verhoeven-Johnson, to turn it all into next year’s holiday sci-fi spectacle to beat all spectacles! Hurrah!”</p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+
+  </section>
+</div>
+  </section>
+
+  <section class="chapter" id="section-13">
+    <h1>11. COSGROVES DANCING</h1>
+<div xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
+  <section class="chapter" epub:type="chapter">
+    
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<figure xmlns="http://www.w3.org/1999/xhtml">
+  <img src="images/011.jpg" alt="011" />
+</figure>
+<p xmlns="http://www.w3.org/1999/xhtml">Most of Bob’s past seems to have followed him to San Francisco, if only to keep him company during the holidays. And more abundantly than everything else, the Cosgroves have come marching en masse through the Civic Center neighborhood like a benign troop of ICE agents who aren’t intent in throwing people out of the country so much as welcoming everyone, irregardless of nationality or race or religious conviction, to the annual Cosgrove Family Christmas Fair at the SF Opera House, featuring Markwayne Mullins Cosgrove on timpani, Kitty Carlisle Cosgrove on double-bass, John Wayne Gacy Cosgrove on recorder, and the entire June Taylor Cosgrove Dancers performing aerial camera poses as snowflakes and kaleidoscopes before assembling into a block-long and -wide cartoonograph of none other than Bob Johnson, asleep on his army cot. “That’s some helluva family of Cosgroves,” many members of the public remarked to one another, hurrying their families to and from the various Christmas shows at nearby theaters. “We need one like it to help run the megaphone-blasting parties at our newly-refurbished Tenderloin Grammar School, especially to support the school’s marching band, featuring our newly hired band leader, the most attractive 3rd flugelhorn player in the Bay Area, Lola Fandango.”</p>
+<p xmlns="http://www.w3.org/1999/xhtml">It’s been an amazing winter for Lola, who has managed to successfully flee the shadow of being the pretend-daughter of Secretary of War, Pete Hegseth. Now she has her own job, her own 3rd flugelhorn, and her own apartment, located in the 47th row of a newly converted theater in Hayes Valley that charges less than 17 thousand per month on an eleven year lease. (“It’s a steal!” chimed in several affably handsome gay real estate agents when handing over the keys. “And includes free tickets to every show!”) “I just wish my old friends back in SLO could see me now,” Lola often sighed in between her 3rd flugelhorn solos. “I’ve finally made my own life on my own terms. And have said goodbye forever to that bastard of a non-father of mine, Pete Hegseth. He sucked.”</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Not to say that Pete Hegseth hasn’t enjoyed his own fair share of triumphs: Venezuela, Iran, Venezuela again, Cuba, Cuba, more Cuba, Venezuela again (“I can’t get enough of those oil reserves in Venezuela!”) and of course the John Kennedy Center for the Performing Arts in Washington D.C., which is currently being occupied by the 45th Marine Armored Division–or soon will be, after the marines have finished performing at the Cosgrove Family Christmas show! Not to mention Pete has been asked to sit in as understudy for Hilary Clinton (on bongos) with The War Punkers–who are performing a special Christmas concert of their own! For Pete Hegseth–it’s a dream come true!</p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+
+  </section>
+</div>
+  </section>
+
+  <section class="chapter" id="section-14">
+    <h1>12. BOBBING GRANDPAS</h1>
+<div xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
+  <section class="chapter" epub:type="chapter">
+    
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<figure xmlns="http://www.w3.org/1999/xhtml">
+  <img src="images/012.jpg" alt="012" />
+</figure>
+<p xmlns="http://www.w3.org/1999/xhtml">While The War Punkers, intro act to tonight’s Christmas Spectacular, pounded out their atonal and raucous melodies of estrangement from conventional middle-class pacifism, Bob found himself slowly awakening in his front row seat at a theater to be named later. What time was it? Why wasn’t it later? And what were these loud war criminals trying to prove, anyway? (“Christmas is for haters!/Hate hate hate!/Christmas is for Crumb-bums/Crumb crumb crumb!/ Christmas is for warmongering! Monger monger monger!”) What Bob finds most tiresome about punkers is that they think every single line of a song has to have an exclamation point at the end. And at this point in his life, Bob thought, I’ve had all the exclamation points I can take. And then some.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Oh, the holidays! Bob moaned softly to himself. They always arrive too quickly and depart even quicker, leaving Bob to remember all the things he did too much of. Too much drinking. Too much napping. Too much eating. Too much eating and drinking and napping… well, too much of some things and not enough of others–that might be closer to the mark. The War Punkers have already begun packing up their amps and instruments and are being escorted off stage by several affably-good looking gay real estate agents who are still dolled up in their wigs and gowns from their poorly-reviewed performances in The Wizard of Oz–Snowscape Edition!, and stripping off their costumery to reveal themselves resplendent in slim-fitting Armani suits that resemble… no, they don’t just resemble... they are the same slim-fitting suits worn by Mayor Lurie’s crack-team of acolytes, and they are immediately joined onstage by Mayor Lurie himself (“Sandwiches... you gotta come to San Francisco for the sandwiches… just look at the inside of this beauty…”) and a stage magician in tawdry refinery pushing a large stage prop into the middle of the stage that looks like a gigantic shipping crate adorned with ribbons and magical icons.</p>
+<p xmlns="http://www.w3.org/1999/xhtml">“And for the final performance of our Christmas extravaganza,” the stage magician shouts into the already departing crowd, “it is I, Abra K. Dabra, stage magician and sometime stunt coordinator for Mayor Lurie and voila! We open this crate to release all the characters we forgot about in the course of our twelve day Christmas bash! Look! See! Wonder and marvel at One Eyed Jack, gruff billygoat, and his wife and kids! ( “Howdy, everybody.”) And Suzy Banshee, the country’s most successful stay-at-work Mom and her marvelous children–Pepper, Chili Pepper, Red Hot Chile Pepper and Ron! (“Same from us likewise.”) And finally, just look at all the grandpas! Have you ever seen so many Grandpas? Yo Yo Ma’s Ma Ma’s Papa, and several other grandpas to be named later and double-voila! Bob Johnson’s Grandpa! Still asleep where we left him on a rolled up carpet in Bob’s old garage! And finally, just to bring this happy ending to a proper close–it’s Thomasina Boswell, the middle-aged-and-loving it former lady wrestler who has learned to love Bob as much as Bob allows himself to be loved–not much! (“Thomasina,” Bob says. “I missed you.” “I didn’t miss you, Bob,” Thomasina replies gently, applying her famous half-nelson. “But I’m sure glad to be back.”) And that’s Christmas, for you! Over too quick and coming around again even quicker! And a happy Bob to all and to all a good Bob!”</p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+
+  </section>
+</div>
+  </section>
+
+  <section class="chapter" id="section-15">
+    <h1>REPRISE</h1>
+<div xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
+  <section class="chapter" epub:type="chapter">
+    
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<figure xmlns="http://www.w3.org/1999/xhtml">
+  <img src="images/013.jpg" alt="013" />
+</figure>
+<p xmlns="http://www.w3.org/1999/xhtml">On the twelfth day of Christmas my true love gave to me:</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Twelve bobbing grandpas</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Eleven Cosgroves dancing</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Ten SFEs</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Nine accidental lunches</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Eight twangs a-twanging</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Seven missing grandpas</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Six thugs a-thugging</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Five golden bears</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Four Irish hills</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Three ex-wives</p>
+<p xmlns="http://www.w3.org/1999/xhtml">Two mincing meese</p>
+<p xmlns="http://www.w3.org/1999/xhtml">and a Bob sleeping on an army cot!</p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+
+  </section>
+</div>
+  </section>
+
+  <section class="chapter" id="section-16">
+    <h1>BEEP BEEP BEEP BEEP…</h1>
+<div xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
+  <section class="chapter" epub:type="chapter">
+    
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+<figure xmlns="http://www.w3.org/1999/xhtml">
+  <img src="images/014.jpg" alt="014" />
+</figure>
+<p xmlns="http://www.w3.org/1999/xhtml">Voila! Joyeux Noël! C’est moi, Dirty Pierre, very much so zee dirtiest of zee dirty Pierres, sending happy felicitations from zee furthest reaches of zee universe that only brave souls dare to visit, such as moi, and zee lovely Pam Bone-dee and the equally lovely Elon Musk, both of whom have become transformed as you see into zeeze fungus sacks hanging from the ceilings from too much of zee love-making, tres bien! Sacre bleu! Zut alors! What adventures we are having out here in zee beautiful space dimensions with my favor-eet co-pilots, Sam and Dave, extraterrestrials with zee sexy bodies that make zee babies for zem both, eet ease almost as disgusting as Pam Bone-dee and Elon, or so one would weesh! Have a Joyeux Noël back there on the planet without us, and give the lovely little female mousies my bestest weeshes, I meece them all very much. Do you get moi? I meece them! Ha ha! Zut alors! Sacre bleau! Over and out! And we really mean it ziss time! Bon voyage and so forth! Sacre bleau! Zut alors! Ciao! Until zee next Trump administration! Ooh-lah-lah! Fah-lah-lah-lah-laaaah!</p>
+<p xmlns="http://www.w3.org/1999/xhtml"></p>
+
+  </section>
+</div>
+  </section>
+
+  <section class="chapter" id="section-17">
+    <h1>About the Author</h1>
+<div xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
+  <section class="chapter" epub:type="chapter">
+    
+<p xmlns="http://www.w3.org/1999/xhtml" style="text-align: justify">Scott Bradfield’s works include The History of Luminous Motion, Dazzle Resplendent: Adventures of a Misanthropic Dog, The Millennial’s Guide to Death: Stories, and The People Who Watched Her Pass By.</p>
+<p xmlns="http://www.w3.org/1999/xhtml" style="text-align: justify">His stories, essays and reviews have appeared in Triquarterly, The Magazine of Fantasy &amp; Science Fiction, The New York Times Book Review, The Los Angeles Times Book Review, The Baffler, The New Republic, and numerous “best of” anthologies. He lives in California and London.</p>
+<p xmlns="http://www.w3.org/1999/xhtml" style="text-align: justify"></p>
+
+  </section>
+</div>
+  </section>
+
+  <div class="footer autoplay-footer">
+    <div class="footer-buttons">
+      <button class="theme-toggle" id="themeToggle" title="Toggle light/dark mode">&#9728;&#65039;</button>
+    </div>
+    <div class="footer-info">
+      <span class="footer-title">The Twelve Bobs of Christmas</span>
+      <span class="footer-author">by Scott Bradfield</span>
+      <span class="footer-copyright">&copy; 2027</span>
+      <span class="footer-scene" id="footerScene"></span>
+    </div>
+    <div class="autoplay-controls" aria-label="Autoplay controls">
+      <button type="button" class="footer-status" id="footerStatus" title="Start scrolling">Play</button>
+      <span class="autoplay-pace-picker" id="readingPacePicker">
+      <label for="readingPace">Reading pace</label>
+      <span class="autoplay-speed-range">
+        <span>Slower</span>
+        <input type="range" id="readingPace" min="0" max="1000" step="1" value="500" aria-describedby="readingPaceValue" />
+        <span>Faster</span>
+      </span>
+      </span>
+      <output id="readingPaceValue" for="readingPace">183 WPM</output>
+    </div>
+  </div>
+
+  <script>
+    // Theme toggle functionality
+    var themeToggle = document.getElementById('themeToggle');
+    var body = document.body;
+
+    var savedTheme = localStorage.getItem('html-ebook-theme');
+    if (savedTheme === 'light' && body.classList.contains('dark-mode')) {
+      body.classList.remove('dark-mode');
+      themeToggle.textContent = '🌙';
+    } else if (savedTheme === 'dark' && !body.classList.contains('dark-mode')) {
+      body.classList.add('dark-mode');
+      themeToggle.textContent = '☀️';
+    }
+
+    themeToggle.addEventListener('click', function() {
+      body.classList.toggle('dark-mode');
+      var isDark = body.classList.contains('dark-mode');
+      themeToggle.textContent = isDark ? '☀️' : '🌙';
+      localStorage.setItem('html-ebook-theme', isDark ? 'dark' : 'light');
+    });
+
+
+    // SceneCraft autoplay: scroll-driven audio + auto-scroll controller
+    (function() {
+      var scenes = document.querySelectorAll('.sc-scene');
+      if (!scenes.length) return;
+
+      var DLG_FADE = 0.5;
+      function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+      function createFadeIn(audioEl, vol, dur) {
+        audioEl.volume = 0;
+        var now = Date.now();
+        var obj = { el: audioEl, state: 'in', start: now, dur: dur * 1000, targetVol: vol,
+          userPaused: !autoScrollActive, pauseStarted: now };
+        if (autoScrollActive) audioEl.play().catch(function(){});
+        return obj;
+      }
+      function createFadeOut(obj, dur) {
+        if (!obj || !obj.el) return null;
+        var now = Date.now();
+        return { el: obj.el, state: 'out', start: now, dur: dur * 1000, startVol: obj.el.volume,
+          userPaused: obj.userPaused, pauseStarted: now };
+      }
+      function tickFade(obj) {
+        if (!obj || !obj.el) return null;
+        if (obj.userPaused) return obj;
+        var t = obj.dur > 0 ? clamp((Date.now() - obj.start) / obj.dur, 0, 1) : 1;
+        if (obj.state === 'in') {
+          obj.el.volume = t * (obj.targetVol || 1);
+          if (t >= 1) obj.state = 'playing';
+        } else if (obj.state === 'out') {
+          obj.el.volume = (1 - t) * (obj.startVol || 1);
+          if (t >= 1) { obj.el.pause(); return null; }
+        }
+        return obj;
+      }
+      function killAudio(obj) {
+        if (obj && obj.el) { obj.el.pause(); obj.el.src = ''; }
+        return null;
+      }
+
+      // Per-scene state
+      var sceneStates = [];
+      scenes.forEach(function(sceneEl, si) {
+        var cfg = null;
+        try { cfg = JSON.parse(sceneEl.dataset.scConfig || 'null'); } catch(e) {}
+        sceneStates.push({
+          el: sceneEl,
+          cfg: cfg,
+          inScene: false,
+          ambient: null,
+          ambientOut: null,
+          voice: null,
+          voiceOut: null,
+          activeDlg: -1,
+          dlgObj: null,
+          dlgOut: null,
+          activeStk: -1,
+          stkObj: null,
+          stkOut: null,
+          activePara: -1,
+          paraObj: null,
+          paraOut: null,
+          blocks: sceneEl.querySelectorAll('.sc-block'),
+          stickyWraps: sceneEl.querySelectorAll('.sc-block-sticky'),
+          enterEl: sceneEl.querySelector('.sc-enter'),
+          exitEl: sceneEl.querySelector('.sc-exit'),
+          bgEl: sceneEl.querySelector('.sc-bg'),
+        });
+      });
+
+      var playheadY = window.innerHeight * 0.5;
+      window.addEventListener('resize', function() { playheadY = window.innerHeight * 0.5; });
+
+      function doEnter(s) {
+        if (s.inScene || !s.cfg) return;
+        s.inScene = true;
+        var c = s.cfg;
+        var footerScene = document.getElementById('footerScene');
+        var scTitle = s.el.dataset.scTitle || '';
+        if (footerScene) footerScene.innerHTML = scTitle ? '<span class="footer-scene-label">now playing: </span>' + scTitle : '';
+
+        // Wallpaper
+        if (c.wallpaperFilename && s.bgEl) {
+          var url = s.el.dataset['scImg_' + c.wallpaperFilename.replace(/[^a-zA-Z0-9]/g, '_').toLowerCase()];
+          if (url) {
+            s.bgEl.style.backgroundImage = "url('" + url + "')";
+            s.bgEl.style.backgroundPosition = c.wallpaperPosition || 'center';
+            s.bgEl.style.opacity = String(c.wallpaperOpacity || 0.25);
+          }
+        }
+
+        // Ambient audio
+        s.ambientOut = killAudio(s.ambientOut);
+        if (c.ambientFilename) {
+          var aUrl = s.el.dataset['scAud_' + c.ambientFilename.replace(/[^a-zA-Z0-9]/g, '_').toLowerCase()];
+          if (aUrl) {
+            var a = new Audio(aUrl);
+            a.loop = false; // Autoplay follows each chapter MP3 once, then continues.
+            s.ambient = createFadeIn(a, c.ambientVolume || 0.5, c.fadeIn || 2);
+          }
+        }
+
+      }
+
+      function doExit(s) {
+        if (!s.inScene || !s.cfg) return;
+        s.inScene = false;
+        var c = s.cfg;
+        var footerScene = document.getElementById('footerScene');
+        var myTitle = s.el.dataset.scTitle || '';
+        if (footerScene && myTitle && footerScene.textContent.indexOf(myTitle) !== -1) {
+          footerScene.innerHTML = '';
+        }
+        if (s.bgEl) s.bgEl.style.opacity = '0';
+
+        if (s.ambient) { s.ambientOut = createFadeOut(s.ambient, c.fadeOut || 3); s.ambient = null; }
+        if (s.voice) { s.voiceOut = createFadeOut(s.voice, c.fadeOut || 3); s.voice = null; }
+        s.dlgObj = killAudio(s.dlgObj);
+        s.dlgOut = killAudio(s.dlgOut);
+        s.activeDlg = -1;
+        s.stkObj = killAudio(s.stkObj);
+        s.stkOut = killAudio(s.stkOut);
+        s.activeStk = -1;
+        s.paraObj = killAudio(s.paraObj);
+        s.paraOut = killAudio(s.paraOut);
+        s.activePara = -1;
+      }
+
+      function tick() {
+        for (var si = 0; si < sceneStates.length; si++) {
+          var s = sceneStates[si];
+          if (!s.cfg) continue;
+          var c = s.cfg;
+
+          // Tick fades
+          s.ambientOut = tickFade(s.ambientOut);
+          s.voiceOut = tickFade(s.voiceOut);
+          if (s.ambient && s.ambient.state === 'in') tickFade(s.ambient);
+          if (s.voice && s.voice.state === 'in') tickFade(s.voice);
+          s.dlgObj = tickFade(s.dlgObj);
+          s.dlgOut = tickFade(s.dlgOut);
+          s.stkObj = tickFade(s.stkObj);
+          s.stkOut = tickFade(s.stkOut);
+          s.paraObj = tickFade(s.paraObj);
+          s.paraOut = tickFade(s.paraOut);
+
+          // Block visibility
+          for (var bi = 0; bi < s.blocks.length; bi++) {
+            var b = s.blocks[bi];
+            var rect = b.getBoundingClientRect();
+            var center = rect.top + rect.height / 2;
+            if (center < playheadY + 100) b.classList.add('sc-vis'); else b.classList.remove('sc-vis');
+            if (center < playheadY - window.innerHeight * 0.3) b.classList.add('sc-past'); else b.classList.remove('sc-past');
+          }
+
+          // Scene zone detection
+          var enterBottom = s.enterEl ? s.enterEl.getBoundingClientRect().bottom : 0;
+          var exitTop = s.exitEl ? s.exitEl.getBoundingClientRect().top : window.innerHeight;
+          if (enterBottom <= playheadY && exitTop > playheadY) {
+            doEnter(s);
+          } else {
+            doExit(s);
+          }
+
+          // Per-dialogue voice
+          if (s.inScene) {
+            var currentDlg = -1;
+            for (var di = 0; di < s.blocks.length; di++) {
+              var db = s.blocks[di];
+              var dr = db.getBoundingClientRect();
+              var dataIdx = parseInt(db.dataset.idx || '-1', 10);
+              if (dr.top < playheadY && dr.bottom > playheadY && db.classList.contains('sc-block-dialogue')) {
+                currentDlg = dataIdx;
+              }
+            }
+            if (currentDlg !== s.activeDlg) {
+              if (s.dlgObj && s.dlgObj.el) {
+                s.dlgOut = killAudio(s.dlgOut);
+                s.dlgOut = createFadeOut(s.dlgObj, DLG_FADE);
+                s.dlgObj = null;
+              }
+              s.activeDlg = currentDlg;
+              if (currentDlg >= 0 && c.dialogueClips) {
+                var clip = c.dialogueClips[currentDlg];
+                if (clip && clip.filename) {
+                  var dUrl = s.el.dataset['scAud_' + clip.filename.replace(/[^a-zA-Z0-9]/g, '_').toLowerCase()];
+                  if (dUrl) {
+                    var da = new Audio(dUrl);
+                    s.dlgObj = createFadeIn(da, clip.volume || c.dialogueVolume || 0.8, DLG_FADE);
+                  }
+                }
+              }
+            }
+          }
+
+          // Per-sticky audio
+          if (s.inScene) {
+            var currentStk = -1;
+            for (var swi = 0; swi < s.stickyWraps.length; swi++) {
+              var sw = s.stickyWraps[swi];
+              var sIdx = parseInt(sw.dataset.idx || '-1', 10);
+              if (sw.querySelector('.sc-block.sc-vis')) {
+                currentStk = sIdx;
+              }
+            }
+            if (currentStk !== s.activeStk) {
+              if (s.stkObj && s.stkObj.el) {
+                s.stkOut = killAudio(s.stkOut);
+                s.stkOut = createFadeOut(s.stkObj, DLG_FADE);
+                s.stkObj = null;
+              }
+              s.activeStk = currentStk;
+              if (currentStk >= 0 && c.stickyClips) {
+                var sClip = c.stickyClips[currentStk];
+                if (sClip && sClip.filename) {
+                  var sUrl = s.el.dataset['scAud_' + sClip.filename.replace(/[^a-zA-Z0-9]/g, '_').toLowerCase()];
+                  if (sUrl) {
+                    var sa = new Audio(sUrl);
+                    s.stkObj = createFadeIn(sa, sClip.volume || c.stickyVolume || 0.8, DLG_FADE);
+                  }
+                }
+              }
+            }
+          }
+
+          // Per-para audio
+          if (s.inScene) {
+            var currentPara = -1;
+            for (var pi = 0; pi < s.blocks.length; pi++) {
+              var pb = s.blocks[pi];
+              var pr = pb.getBoundingClientRect();
+              var pIdx = parseInt(pb.dataset.idx || '-1', 10);
+              if (pr.top < playheadY && pr.bottom > playheadY && !pb.classList.contains('sc-block-dialogue') && pb.classList.contains('sc-block-para')) {
+                currentPara = pIdx;
+              }
+            }
+            if (currentPara !== s.activePara) {
+              if (s.paraObj && s.paraObj.el) {
+                s.paraOut = killAudio(s.paraOut);
+                s.paraOut = createFadeOut(s.paraObj, DLG_FADE);
+                s.paraObj = null;
+              }
+              s.activePara = currentPara;
+              if (currentPara >= 0 && c.paraClips) {
+                var pClip = c.paraClips[currentPara];
+                if (pClip && pClip.filename) {
+                  var pUrl = s.el.dataset['scAud_' + pClip.filename.replace(/[^a-zA-Z0-9]/g, '_').toLowerCase()];
+                  if (pUrl) {
+                    var pa = new Audio(pUrl);
+                    s.paraObj = createFadeIn(pa, pClip.volume || c.paraVolume || 0.8, DLG_FADE);
+                  }
+                }
+              }
+            }
+          }
+        }
+        updateNarrationPace();
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      // ── Autoplay scroll controller ──────────────────────────
+      // Narration is the master clock. The slider only controls unvoiced passages.
+      // Dialogue/para clips GATE the scroll (nearly pause until done).
+      // Sticky clips PACE the scroll (keep scrolling to reveal text).
+      // Chapter-wide audio (stored as ambient) also controls scrolling in Autoplay.
+
+      // All movement is pixels per second, independent of display refresh rate.
+      // Reading pace is estimated from each text block's words and rendered height.
+      var FRONT_MATTER_SPEED = 12;
+      var GAP_SPEED = 20;
+      var CREEP_SPEED = 9; // original 0.15 px/frame at 60 fps
+      var PAUSE_AFTER_CLIP = 0.75; // seconds
+      var STICKY_MIN_SPEED = 4.8; // original 0.08 px/frame at 60 fps
+      var STICKY_MAX_SPEED = 72; // original 1.2 px/frame at 60 fps
+      var DEFAULT_WPM = 183;
+      var MIN_WPM = 15;
+      var MAX_WPM = 400;
+      var readingWpm = DEFAULT_WPM;
+      var paceInput = document.getElementById('readingPace');
+      var paceOutput = document.getElementById('readingPaceValue');
+      var pacePicker = document.getElementById('readingPacePicker');
+      var statusEl = document.getElementById('footerStatus');
+      // Start the wider control at its new midpoint, not an old test setting.
+      var paceKey = 'html-ebook-reading-wpm-v2';
+      try {
+        var savedWpm = Number(localStorage.getItem(paceKey));
+        if (isFinite(savedWpm) && savedWpm >= MIN_WPM && savedWpm <= MAX_WPM) readingWpm = Math.round(savedWpm);
+      } catch(e) {}
+
+      // Proportional steps give fine control around reading speeds while still
+      // reaching a near standstill and fast skimming. The center is 183 WPM.
+      function paceAtPosition(position) {
+        position = clamp(position, 0, 1000);
+        return Math.round(position <= 500
+          ? MIN_WPM * Math.pow(DEFAULT_WPM / MIN_WPM, position / 500)
+          : DEFAULT_WPM * Math.pow(MAX_WPM / DEFAULT_WPM, (position - 500) / 500));
+      }
+      function positionAtPace(wpm) {
+        return Math.round(wpm <= DEFAULT_WPM
+          ? 500 * Math.log(wpm / MIN_WPM) / Math.log(DEFAULT_WPM / MIN_WPM)
+          : 500 + 500 * Math.log(wpm / DEFAULT_WPM) / Math.log(MAX_WPM / DEFAULT_WPM));
+      }
+      var followingNarration = false;
+      function showPace() {
+        paceInput.disabled = followingNarration;
+        pacePicker.hidden = followingNarration;
+        paceInput.setAttribute('aria-valuetext', readingWpm + ' words per minute');
+        paceOutput.textContent = followingNarration ? 'Following narration' : readingWpm + ' WPM';
+      }
+      function updateNarrationPace() {
+        var following = postClipTimer > 0 || sceneStates.some(function(s) {
+          return [s.ambient, s.dlgObj, s.paraObj, s.stkObj].some(function(obj) {
+            return obj && obj.el && !obj.el.ended && (obj.userPaused || !obj.el.paused);
+          });
+        });
+        if (following !== followingNarration) {
+          followingNarration = following;
+          showPace();
+        }
+      }
+      paceInput.value = String(positionAtPace(readingWpm));
+      showPace();
+      paceInput.addEventListener('input', function() {
+        if (paceInput.disabled) return;
+        readingWpm = paceAtPosition(Number(paceInput.value));
+        showPace();
+        try { localStorage.setItem(paceKey, String(readingWpm)); } catch(e) {}
+      });
+
+      var textSelector = '.sc-block, .chapter p, .chapter li, .chapter h1, .chapter h2, .chapter h3, '
+        + '.scene p, .scene h1, .scene h2, .scene h3, .copyright-page p, .title-page p, .title-page h1, .toc-item';
+      var readingBlocks = [];
+      document.querySelectorAll(textSelector).forEach(function(el) {
+        // Count the innermost text blocks once, including text beside sticky images.
+        if (el.querySelector(textSelector)) return;
+        var parentBlock = el.parentElement && el.parentElement.closest('.sc-block');
+        if (parentBlock) return;
+        var text = (el.textContent || '').trim();
+        if (text) readingBlocks.push({ el: el, words: text.split(/\s+/).length });
+      });
+      var readingIndex = 0;
+
+      function getReadingSpeed() {
+        if (!readingBlocks.length) return null;
+        while (readingIndex > 0 && readingBlocks[readingIndex].el.getBoundingClientRect().top > playheadY) readingIndex--;
+        while (readingIndex < readingBlocks.length - 1 && readingBlocks[readingIndex].el.getBoundingClientRect().bottom <= playheadY) readingIndex++;
+        var block = readingBlocks[readingIndex];
+        var rect = block.el.getBoundingClientRect();
+        if (rect.height <= 0 || rect.top > playheadY || rect.bottom <= playheadY) return null;
+        // Limit the default pace first. Applying limits after the reader's
+        // choice made short paragraphs and tall image blocks ignore the slider.
+        var seconds = Math.max(2, block.words * 60 / DEFAULT_WPM);
+        return clamp(rect.height / seconds, 1, 48);
+      }
+
+      var firstSceneEl = document.querySelector('.sc-scene');
+      function isInFrontMatter() {
+        return firstSceneEl && firstSceneEl.getBoundingClientRect().top > window.innerHeight;
+      }
+
+      var autoScrollActive = false;
+      var scrollDone = false;
+      var hasStarted = false;
+      var postClipTimer = 0;
+      var lastScrollTime = null;
+      var scrollRemainder = 0;
+
+      function isClipPlaying(obj) {
+        if (!obj || !obj.el) return false;
+        return !obj.el.paused && !obj.el.ended;
+      }
+
+      function hasDuration(obj) {
+        if (!obj || !obj.el) return false;
+        return isFinite(obj.el.duration) && obj.el.duration > 0;
+      }
+
+      // Only dialogue and para clips gate (nearly stop scroll).
+      // Sticky clips are handled separately with pacing.
+      function isGatedAudioPlaying() {
+        for (var i = 0; i < sceneStates.length; i++) {
+          var s = sceneStates[i];
+          if (isClipPlaying(s.dlgObj)) return true;
+          if (isClipPlaying(s.paraObj)) return true;
+          // NOTE: stkObj is NOT here — sticky clips are paced, not gated
+        }
+        return false;
+      }
+
+      // For sticky clips: pace scroll so the sticky section finishes
+      // scrolling right when the audio clip ends.
+      function getStickyPacedSpeed() {
+        for (var i = 0; i < sceneStates.length; i++) {
+          var s = sceneStates[i];
+          if (!s.inScene) continue;
+          if (!isClipPlaying(s.stkObj)) continue;
+
+          // If playing but duration not loaded yet, crawl until we can calculate
+          if (!hasDuration(s.stkObj)) return STICKY_MIN_SPEED;
+
+          var audio = s.stkObj.el;
+          var remaining = audio.duration - audio.currentTime;
+          if (remaining <= 0) continue;
+
+          // Find the active sticky wrapper element
+          var activeIdx = s.activeStk;
+          if (activeIdx < 0) continue;
+
+          for (var sw = 0; sw < s.stickyWraps.length; sw++) {
+            var wrap = s.stickyWraps[sw];
+            var idx = parseInt(wrap.dataset.idx || '-1', 10);
+            if (idx !== activeIdx) continue;
+
+            // Find the last text block inside the sticky text column
+            var textBlocks = wrap.querySelectorAll('.sc-sticky-text .sc-block');
+            if (!textBlocks.length) continue;
+            var lastBlock = textBlocks[textBlocks.length - 1];
+            var lastRect = lastBlock.getBoundingClientRect();
+
+            // Distance = bottom of last text block to playhead
+            var pixelsLeft = lastRect.bottom - playheadY;
+
+            // If all text has already passed the playhead but audio still playing,
+            // keep scrolling slowly — don't jump to BASE_SPEED
+            if (pixelsLeft <= 10) return 48; // original 0.8 px/frame at 60 fps
+
+            var speed = pixelsLeft / remaining;
+            speed = Math.max(STICKY_MIN_SPEED, Math.min(STICKY_MAX_SPEED, speed));
+            return speed;
+          }
+
+          // Sticky clip is playing but couldn't find wrapper — crawl
+          return STICKY_MIN_SPEED;
+        }
+        return null;
+      }
+
+      // Pause only the audio that this player owns, and retain its position/fade.
+      function setAudioPaused(paused) {
+        var keys = ['ambient', 'ambientOut', 'voice', 'voiceOut', 'dlgObj', 'dlgOut', 'stkObj', 'stkOut', 'paraObj', 'paraOut'];
+        var now = Date.now();
+        sceneStates.forEach(function(s) {
+          keys.forEach(function(key) {
+            var obj = s[key];
+            if (!obj || !obj.el || obj.el.ended) return;
+            if (paused && !obj.el.paused) {
+              obj.userPaused = true;
+              obj.pauseStarted = now;
+              obj.el.pause();
+            } else if (!paused && obj.userPaused) {
+              obj.start += now - obj.pauseStarted;
+              obj.userPaused = false;
+              obj.el.play().catch(function(){});
+            }
+          });
+        });
+      }
+
+      function getChapterPacedSpeed() {
+        for (var i = 0; i < sceneStates.length; i++) {
+          var s = sceneStates[i];
+          if (!s.inScene || !isClipPlaying(s.ambient)) continue;
+          var audio = s.ambient.el;
+          // Wait for the recording's duration instead of using the WPM slider.
+          if (!hasDuration(s.ambient)) return 0;
+          var remaining = audio.duration - audio.currentTime;
+          if (remaining <= 0) continue;
+          var end = s.exitEl || s.el;
+          var rect = end.getBoundingClientRect();
+          // Stay inside the scene until its recording ends.
+          var pixelsLeft = (s.exitEl ? rect.top : rect.bottom) - playheadY - 1;
+          return Math.max(0, pixelsLeft) / remaining;
+        }
+        return null;
+      }
+
+      function updatePlayButton() {
+        statusEl.textContent = autoScrollActive ? 'Pause' : scrollDone ? 'Replay' : hasStarted ? 'Resume' : 'Play';
+        statusEl.title = autoScrollActive ? 'Pause reading and audio' : scrollDone ? 'Read again from the beginning' : 'Start or resume reading and audio';
+      }
+
+      function toggleAutoScroll() {
+        if (scrollDone) {
+          window.scrollTo(0, 0);
+          scrollDone = false;
+          postClipTimer = 0;
+        }
+        autoScrollActive = !autoScrollActive;
+        setAudioPaused(!autoScrollActive);
+        hasStarted = true;
+        lastScrollTime = null;
+        scrollRemainder = 0;
+        updatePlayButton();
+      }
+
+      function autoScroll(timestamp) {
+        requestAnimationFrame(autoScroll);
+        if (!autoScrollActive || document.hidden) {
+          lastScrollTime = null;
+          return;
+        }
+        // Never catch up after a hidden tab or long frame by jumping past text.
+        var elapsed = lastScrollTime === null ? 0 : clamp((timestamp - lastScrollTime) / 1000, 0, 0.1);
+        lastScrollTime = timestamp;
+        var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        if (window.scrollY >= maxScroll - 1) {
+          scrollDone = true;
+          autoScrollActive = false;
+          updatePlayButton();
+          return;
+        }
+
+        var speed;
+        var chapterSpeed = getChapterPacedSpeed();
+        if (chapterSpeed !== null) {
+          speed = chapterSpeed;
+          postClipTimer = 0;
+        } else if (isGatedAudioPlaying()) {
+          speed = CREEP_SPEED;
+          postClipTimer = PAUSE_AFTER_CLIP;
+        } else if (postClipTimer > 0) {
+          speed = CREEP_SPEED;
+          postClipTimer = Math.max(0, postClipTimer - elapsed);
+        } else {
+          var stickySpeed = getStickyPacedSpeed();
+          if (stickySpeed !== null) {
+            // Restore audio-led timing, without a WPM cap or multiplier.
+            speed = stickySpeed;
+          } else {
+            var readingSpeed = getReadingSpeed();
+            speed = readingSpeed === null ? GAP_SPEED : readingSpeed;
+            if (isInFrontMatter()) speed = Math.min(speed, FRONT_MATTER_SPEED);
+            speed *= readingWpm / DEFAULT_WPM;
+          }
+        }
+
+        // Accumulate fractions: browsers may round individual scrollBy calls.
+        scrollRemainder += speed * elapsed;
+        var pixels = Math.floor(scrollRemainder);
+        scrollRemainder -= pixels;
+        if (pixels > 0) window.scrollBy(0, pixels);
+      }
+
+      statusEl.addEventListener('click', toggleAutoScroll);
+      document.addEventListener('visibilitychange', function() { lastScrollTime = null; });
+
+      // Keep the last lines above the controls, including when the footer wraps.
+      var footer = document.querySelector('.autoplay-footer');
+      function fitFooter() { document.body.style.paddingBottom = (footer.offsetHeight + 24) + 'px'; }
+      fitFooter();
+      window.addEventListener('resize', fitFooter);
+      if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fitFooter).observe(footer);
+      updatePlayButton();
+      requestAnimationFrame(autoScroll);
+
+    })();
+  </script>
+</body>
+</html>
