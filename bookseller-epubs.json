@@ -66,6 +66,24 @@
           "bytes": 98965
         }
       ]
+    },
+    "The-Twelve-Bobs-of-Christmas": {
+      "file": "The-Twelve-Bobs-of-Christmas/The-Twelve-Bobs-of-Christmas-booksellers.epub",
+      "bytes": 53815620,
+      "downloads": [
+        {
+          "file": "The-Twelve-Bobs-of-Christmas/The-Twelve-Bobs-of-Christmas-booksellers.epub",
+          "bytes": 53815620,
+          "name": "The-Twelve-Bobs-of-Christmas-booksellers.epub",
+          "kind": "epub"
+        },
+        {
+          "file": "The-Twelve-Bobs-of-Christmas/The-Twelve-Bobs-of-Christmas-cover.jpg",
+          "bytes": 2324714,
+          "name": "The-Twelve-Bobs-of-Christmas-cover.jpg",
+          "kind": "epub-cover"
+        }
+      ]
     }
   }
 }
