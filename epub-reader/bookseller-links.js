@@ -126,6 +126,16 @@
         audio.innerHTML = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg><span>Audio</span>';
         opts.append(audio);
       }
+      if (book.screenplay) {
+        const link = document.createElement('a');
+        link.className = 'opt screenplay-opt';
+        link.href = book.read + 'screenplay.html';
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.title = 'Read the screenplay';
+        link.innerHTML = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 1.5h6.5L13 5v9.5H3zM9 1.5V5h4M5.5 8h5M5.5 11H9"/></svg><span>Screenplay</span>';
+        opts.append(link);
+      }
       // An optional character guide replaces Downloads, leaving Read intact.
       const guide = book.whosWho && localURL(book.whosWho);
       if (guide) {
@@ -140,11 +150,15 @@
         return;
       }
       // Support the earlier catalogue as well, until its next refresh.
-      const candidates = Array.isArray(entry.downloads) ? entry.downloads : (file ? [{ file, kind:'epub' }] : []);
+      const candidates = Array.isArray(entry.downloads) ? [...entry.downloads] : (file ? [{ file, kind:'epub' }] : []);
+      if (book.screenplay) {
+        if (!Array.isArray(entry.downloads) && book.cover) candidates.push({file:book.cover, kind:'epub-cover'});
+        candidates.push({file:book.screenplay, kind:'fountain'});
+      }
       const seen = new Set();
       const downloads = candidates.flatMap(item => {
         const url = typeof item.file === 'string' ? localURL(item.file) : null;
-        if (!url || !/\.(epub|pdf|jpe?g|png|gif|webp)$/i.test(url.pathname) || seen.has(url.href)) return [];
+        if (!url || !/\.(epub|pdf|jpe?g|png|gif|webp|fountain)$/i.test(url.pathname) || seen.has(url.href)) return [];
         seen.add(url.href);
         const epubURL = item.embeddedCover && typeof item.embeddedCover.epub === 'string' ? localURL(item.embeddedCover.epub) : null;
         const embeddedCover = item.kind === 'epub-cover' && epubURL && /\.epub$/i.test(epubURL.pathname) ? item.embeddedCover : null;
@@ -162,7 +176,9 @@
       label.textContent = 'Downloads';
       button.append(label);
       button.addEventListener('click', () => openDownloads(book, downloads));
-      opts.append(button);
+      const related = book.screenplay && card.querySelector('.book-related');
+      if (related) related.prepend(button);
+      else opts.append(button);
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addLinks, { once:true });

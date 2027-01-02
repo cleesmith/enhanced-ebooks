@@ -115,6 +115,18 @@
     font-size: 12px; font-size: clamp(9px, 7cqi, 12.5px); line-height: 1.4;
     text-underline-offset: 3px;
   }
+  .opts:has(> .screenplay-opt) > .opt { flex:1 1 auto; padding-inline:1px; gap:2px; }
+  .opts .screenplay-opt { color:var(--fg); }
+  .opts .screenplay-opt:hover { color:var(--accent); }
+  @container bob-options (max-width:185px) {
+    .opts:has(> .screenplay-opt) > .opt { font-size:clamp(9.5px,6cqi,11px); padding-inline:0; gap:1px; }
+    .opts:has(> .screenplay-opt) > .opt svg { display:block; width:10px; height:10px; }
+  }
+  @container bob-options (max-width:143px) {
+    .opts:has(> .screenplay-opt) > .opt:not(.screenplay-opt) svg { display:none; }
+  }
+  .book-related .downloads-opt { font-size:clamp(10px,7cqi,11.5px); padding-inline:clamp(3px,calc(13cqi - 14px),10px); gap:3px; }
+  .book-related .downloads-opt svg { width:1em; height:1em; color:inherit; }
   .book-related .link-emoji {
     font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", emoji;
     line-height: 1;
@@ -182,6 +194,7 @@ const BOOKS = [
     ],
     cover: 'The-Twelve-Bobs-of-Christmas/The-Twelve-Bobs-of-Christmas-cover.jpg',
     audiobook: 'The-Twelve-Bobs-of-Christmas/listen.html',
+    screenplay: 'The-Twelve-Bobs-of-Christmas/The-Twelve-Bobs-of-Christmas.fountain',
     read: 'The-Twelve-Bobs-of-Christmas/',
     epub: 'The-Twelve-Bobs-of-Christmas/The-Twelve-Bobs-of-Christmas-booksellers.epub' },
 
@@ -321,6 +334,6 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 
-<script src="epub-reader/bookseller-links.js?v=12bobs-audio" defer></script>
+<script src="epub-reader/bookseller-links.js?v=12bobs-buttons" defer></script>
 </body>
 </html>
